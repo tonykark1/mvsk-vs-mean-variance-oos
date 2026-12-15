@@ -17,3 +17,9 @@
 - The shipped `03_report_plus.R` is the patched version. Its SHA-256 therefore differs from the entry in `PACKAGE_MANIFEST.csv`, which was written before the patch. All other files match the manifest.
 - The optimiser engine (`mvsk_full_universe_experiment_v18_STRICT_SOLVER.R`, SHA-256 `9db6de0e…`) and all optimiser outputs are unaffected.
 - In this repository the package's original `README.md` lives at `docs/PACKAGE_README_v18.md` (same bytes). The root `README.md` is new.
+
+## Restart-guard patch (2026-12-15)
+
+- `RUN_ALL.R` decided whether an existing full-run folder was finished by searching its `STATUS.txt` for `COMPLETE`. A crashed run writes `FAILED/INCOMPLETE: …`, which also contains `COMPLETE`, so every attempt to resume after a crash stopped with "belongs to a different numerical protocol/code version". The same bug stalled the v19 follow-up run for a day before it was found.
+- The guard now stops only when the status says `COMPLETE` and not `FAILED`. A crashed run therefore resumes from its checkpoints, which the engine still checks against the code and input hashes.
+- This did not affect the published v18 run, which never crashed in its final pass. `RUN_ALL.R` now differs from its `PACKAGE_MANIFEST.csv` hash, in the same way as `03_report_plus.R`.

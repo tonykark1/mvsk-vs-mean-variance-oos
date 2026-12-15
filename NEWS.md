@@ -1,0 +1,11 @@
+# News
+
+## v0.1.0 (2026-12-15)
+
+The first public release of the v18 study.
+
+- Full frozen experiment: 100 universes, 3 designs, N = 20/50/100, B = 5,000, 19 information placebos. The result is null: MVSK does not beat mean–variance out of sample, and it has deeper drawdowns in all 9 cells.
+- Numerical protocol: K = 20 strictly interior starts, at least 18/20 valid, deterministic rescue, a 20-vs-40 saturation gate, a known-failure replay gate and an end-to-end pilot gate.
+- Reproduction: a clean unattended rerun matched 24,194 of 24,272 output files byte for byte, including every report table.
+- Added `examples/quick_start.R` (one MVSK and one MV fit on simulated data) and `tests/` (testthat tests of the engine, with line coverage).
+- Fixed: `RUN_ALL.R` would not resume after a crash because `FAILED/INCOMPLETE` matched `COMPLETE` (see `docs/PATCH_NOTES.md`).

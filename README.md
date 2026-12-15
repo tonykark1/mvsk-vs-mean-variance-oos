@@ -1,10 +1,48 @@
 # Does skewness and kurtosis help? MVSK vs mean–variance, out of sample
 
+[![tests](https://github.com/tonykark1/mvsk-vs-mean-variance-oos/actions/workflows/tests.yaml/badge.svg)](https://github.com/tonykark1/mvsk-vs-mean-variance-oos/actions/workflows/tests.yaml)
+[![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tonykark1/mvsk-vs-mean-variance-oos/main/tests/coverage-badge.json)](tests/run_tests.R)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
 **Short answer: no.** Adding skewness and kurtosis to the portfolio objective (mean–variance–skewness–kurtosis, MVSK) did not beat plain mean–variance (MV) out of sample on S&P 500 stocks. Across 9 cells (3 train/hold designs × 3 portfolio sizes), MVSK had a higher mean return in **4 of 9** and a higher Sharpe ratio in **1 of 9**, and none of those differences survives multiplicity control. MVSK had **deeper drawdowns in all 9 cells**. That difference is significant after global Holm adjustment for the 20-stock portfolios in two designs: 3y/3m (p = 0.011) and 5y/6m (p = 0.016). The real higher-moment signal does no better than 19 information placebos, which shuffle which stock gets which higher-moment estimate.
 
 The experiment is built to make that negative result believable: 100 persistent random universes drawn from point-in-time S&P 500 membership, 3 horizons, a 5,000-draw hierarchical bootstrap, multiplicity-adjusted p-values, and a **numerical protocol that stops the run rather than let a weak optimiser through**. That protocol has a predeclared 18-of-20 converged-start rule and a 20-vs-40-start saturation gate. When the full run hit a fit with only 17 of 20 valid starts, the rule was not relaxed. A deterministic rescue was added and proven on the exact failing case before the run restarted.
 
 ![Primary MVSK − MV estimates with bootstrap intervals](results/report/figures/01_primary_forest.png)
+
+## Quick start
+
+One MVSK fit and one MV fit, using the frozen solver protocol (K = 20 strictly interior starts) on simulated skewed returns. It needs no price data and runs in a few seconds:
+
+```r
+# Rscript examples/quick_start.R   (from the repo root; needs Rsolnp, corpcor, digest, ggplot2, scales)
+source("scripts/mvsk_full_universe_experiment_v18_STRICT_SOLVER.R")  # defines functions only
+cfg <- frozen_config(); cfg$multistart <- 20L                # production uses K = 20 starts
+set.seed(42)
+n <- 20; T <- 750                                        # 20 stocks, ~3y of daily returns
+X <- matrix(rnorm(T * n, 3e-4, 0.012), T, n) + 0.02 * (rexp(T * n) - 1) * (runif(T * n) < 0.05)
+colnames(X) <- sprintf("S%02d", 1:n)
+est <- make_empirical_estimator(X, cfg)                   # shrunk mean, covariance, co-moments
+fits <- list(MVSK = optimize_with_estimator(est, xi = 2, cfg),        # 20 interior starts
+             MV   = optimize_with_estimator(est, xi = 0, cfg))
+print(t(sapply(fits, function(f) c(
+  ann_mean = f$ann_mean, ann_vol = f$ann_vol, skew = f$skew, ex_kurt = f$excess_kurtosis,
+  max_weight = max(f$weights), holdings = sum(f$weights > 1e-4),
+  valid_starts = f$n_final_valid, best_start = f$best_start))), digits = 3)
+```
+
+Output (R 4.6.1, Rsolnp 2.0.1):
+
+```
+     ann_mean ann_vol  skew  ex_kurt max_weight holdings valid_starts
+MVSK   0.0943  0.0716 0.214 1.54e-07       0.15       10           20
+MV     0.0998  0.0715 0.129 2.37e-01       0.15       12           20
+     best_start
+MVSK         17
+MV           10
+```
+
+In sample, MVSK gives up a little mean (9.4% vs 10.0%) to buy more skewness and near-zero excess kurtosis at the same volatility. The study asks whether that trade still pays out of sample. It does not. Tests: `Rscript tests/run_tests.R` (add `--coverage` for line coverage).
 
 ## Main result
 
@@ -50,12 +88,31 @@ MVSK is non-convex. A weak optimiser could make MVSK look worse, or better, than
 
 In the full run, the rescue was needed in 83 of 139,700 fits (0.06%). After rescue every fit had 20/20 valid starts, and the largest feasibility error was 5.8 × 10⁻¹³. → [`results/audit/FINAL_AUDIT.txt`](results/audit/FINAL_AUDIT.txt). The history of how the protocol got here is in [`docs/PROTOCOL_HISTORY.md`](docs/PROTOCOL_HISTORY.md).
 
+## Validation findings
+
+Scope: a research test of whether higher-moment portfolio objectives add value out of sample on large-cap US equities. It is not a production allocation model. For the data limits, see [Data and limitations](#data-and-limitations).
+
+| ID | Area | Finding | Severity | Status | Evidence |
+|---|---|---|---|---|---|
+| F1 | Optimiser (v17) | Random starts were sparse and on the boundary. In every audited episode only 1 of 8 starts converged, and better optima existed in 4 of 20 episodes (up to 13% of utility) | High | Fixed in v18: 20 strictly interior deterministic starts, 18/20 rule | [`v17_quick_validation_SUMMARY.txt`](validation_reference/v17_quick_validation_SUMMARY.txt) |
+| F2 | Optimiser | A non-convex problem has no guarantee of a global optimum | Medium | Mitigated: the 20-vs-40-start saturation gate on 27 fresh episodes found a max gap of 1.2 × 10⁻⁷ against a 10⁻⁵ threshold | [`solver_gate_20v40/`](results/gates/solver_gate_20v40/SOLVER_GATE_STATUS.txt) |
+| F3 | Optimiser | The first full v18 run stopped on one fit with 17 of 20 valid starts | Medium | Fixed without relaxing the rule: deterministic rescue, then replay of the exact failure, which reached 20/20 and was confirmed against K = 40 | [`known_failure_replay/`](results/gates/known_failure_replay/KNOWN_FAILURE_REPLAY_STATUS.txt) |
+| F4 | Benchmark | MV solved by SOLNP could differ from the true MV optimum | Low | Fixed: checked against an exact convex QP, max gap 3.3 × 10⁻⁷ | [`solver_gate_20v40/`](results/gates/solver_gate_20v40/SOLVER_GATE_STATUS.txt) |
+| F5 | Reporting | The report stage crashed after the optimiser had finished | Low | Fixed: patched `03_report_plus.R`; optimiser outputs unaffected | [`PATCH_NOTES.md`](docs/PATCH_NOTES.md) |
+| F6 | Pipeline | `RUN_ALL.R` would not resume after a crash, because `FAILED/INCOMPLETE` matched `COMPLETE` | Low | Fixed (2026-12-15) | [`PATCH_NOTES.md`](docs/PATCH_NOTES.md) |
+| F7 | Reproducibility | Could the published numbers be produced again? | — | Verified: a clean rerun matched 24,194 of 24,272 files byte for byte, including every table | [Reproduce](#reproduce) |
+| F8 | Data | Free data: survivorship bias, no delisting returns, and tickers used as identifiers | Medium | Open, accepted. It affects MVSK and MV alike; a CRSP rerun is future work | [`data/README.md`](data/README.md) |
+| F9 | Design | The test window does not post-date the hypothesis lock | Medium | Open, accepted: a historical robustness test, not prospective confirmation | [Data and limitations](#data-and-limitations) |
+| F10 | Tests | Unit tests cover only part of the engine (line coverage in the badge). The full pipeline is checked by the gates and the audit instead | Low | Open, accepted | [`tests/`](tests/run_tests.R), [`FINAL_AUDIT.txt`](results/audit/FINAL_AUDIT.txt) |
+
 ## Repository layout
 
 ```
 RUN_ALL.R, RUN_ALL.bat     one-command pipeline: self-test → gates → pilot → full run → reports → audit
 scripts/                   experiment engine (mvsk_full_universe_experiment_v18_STRICT_SOLVER.R) and gate/report/audit stages
 docs/                      frozen protocol, gate rationale, patch notes, output catalogue, protocol history
+examples/quick_start.R     one MVSK and one MV fit on simulated data (seconds)
+tests/                     testthat tests of the engine; run_tests.R --coverage writes the coverage badge
 validation_reference/      episodes used by earlier solver gates (kept out of the fresh 20-vs-40 gate)
 data/                      membership files, provenance, input hashes (no price data, see data/README.md)
 results/report/            Tables 1–9, figures, non-technical summary

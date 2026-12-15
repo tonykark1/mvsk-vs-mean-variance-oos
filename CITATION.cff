@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or results, please cite it as below."
+title: "Does skewness and kurtosis help? MVSK vs mean-variance, out of sample"
+type: software
+authors:
+  - family-names: Karkantzelis
+    given-names: Antonios
+version: 0.1.0
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/tonykark1/mvsk-vs-mean-variance-oos"
+keywords:
+  - portfolio optimisation
+  - higher moments
+  - MVSK
+  - out-of-sample evaluation
+  - non-convex optimisation

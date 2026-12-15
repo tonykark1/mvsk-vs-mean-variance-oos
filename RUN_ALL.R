@@ -142,7 +142,7 @@ if(file.exists(file.path(full,'STATUS.txt'))&&file.exists(file.path(full,'model_
     isTRUE(ff$frozen_model$solver_rescue_enabled)&&
     identical(as.numeric(ff$frozen_model$solver_rescue_start_mix),c(.90,.75,.50))&&
     identical(as.character(ff$experiment$code_signature),as.character(current_code_hash))
-  if(grepl('COMPLETE',fs)&&!full_complete)
+  if(grepl('COMPLETE',fs)&&!grepl('FAILED',fs)&&!full_complete)
     stop('An existing COMPLETE mvsk_v18_FINAL_RESCUE belongs to a different numerical protocol/code version. Rename/archive it before this final run; it will not be silently reused.',call.=FALSE)
 }
 if(!full_complete) {
