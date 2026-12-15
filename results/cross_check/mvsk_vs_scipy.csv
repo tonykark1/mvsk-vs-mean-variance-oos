@@ -1,0 +1,2 @@
+check,engine_utility_R,engine_utility_recomputed_python,objective_implementation_gap,scipy_best_utility,utility_gap_scipy_minus_engine,max_abs_weight_diff,engine_seconds,external_seconds
+"MVSK: engine SOLNP (K=20) vs SciPy SLSQP (200 starts), objective re-implemented",0.10037391520934356,np.float64(0.10037391520934358),np.float64(1.3877787807814457e-17),np.float64(0.1003740905911274),np.float64(1.7538178381792946e-07),0.0005189190528428894,1.87,16.53849189999164

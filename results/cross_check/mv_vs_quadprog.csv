@@ -1,0 +1,2 @@
+"check","engine_utility","external_utility","utility_gap","max_abs_weight_diff","engine_seconds","external_seconds"
+"MV: engine SOLNP vs quadprog exact QP",0.0843991426882909,0.0843991501250972,7.43680628190191e-09,1.59105771001142e-07,1.86,0.0299999999999998

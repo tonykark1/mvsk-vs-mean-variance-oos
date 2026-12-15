@@ -4,6 +4,17 @@
 [![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tonykark1/mvsk-vs-mean-variance-oos/main/tests/coverage-badge.json)](tests/run_tests.R)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
+| Model card | |
+|---|---|
+| **Question** | Does adding skewness and kurtosis to a mean–variance objective improve out-of-sample portfolios? |
+| **Models** | MVSK (shrunk sample moments, ξ = 2) vs mean–variance. Secondary: MVS, MVK, equal weight |
+| **Data** | S&P 500 point-in-time membership (Wikipedia change log) and Yahoo adjusted prices, 2015-01 to 2026-09. Free data, not CRSP |
+| **Evaluation** | 100 random universes × N ∈ {20, 50, 100} × 3 train/hold designs. Paired hierarchical bootstrap (B = 5,000), Holm correction over 27 primary tests, 19 information placebos |
+| **Headline** | No out-of-sample gain. MVSK has deeper drawdowns in 9 of 9 cells, significant for N = 20 in two designs |
+| **Validated by** | Solver gates (20 vs 40 starts, known-failure replay, pilot), a byte-identical rerun, and an external cross-check against quadprog and SciPy |
+| **Intended use** | Research evidence and a reusable test harness for higher-moment portfolio objectives. Not a production allocation model |
+| **Limits** | Survivorship bias, no delisting returns, test window not after the hypothesis lock. See [findings](#validation-findings) |
+
 **Short answer: no.** Adding skewness and kurtosis to the portfolio objective (mean–variance–skewness–kurtosis, MVSK) did not beat plain mean–variance (MV) out of sample on S&P 500 stocks. Across 9 cells (3 train/hold designs × 3 portfolio sizes), MVSK had a higher mean return in **4 of 9** and a higher Sharpe ratio in **1 of 9**, and none of those differences survives multiplicity control. MVSK had **deeper drawdowns in all 9 cells**. That difference is significant after global Holm adjustment for the 20-stock portfolios in two designs: 3y/3m (p = 0.011) and 5y/6m (p = 0.016). The real higher-moment signal does no better than 19 information placebos, which shuffle which stock gets which higher-moment estimate.
 
 The experiment is built to make that negative result believable: 100 persistent random universes drawn from point-in-time S&P 500 membership, 3 horizons, a 5,000-draw hierarchical bootstrap, multiplicity-adjusted p-values, and a **numerical protocol that stops the run rather than let a weak optimiser through**. That protocol has a predeclared 18-of-20 converged-start rule and a 20-vs-40-start saturation gate. When the full run hit a fit with only 17 of 20 valid starts, the rule was not relaxed. A deterministic rescue was added and proven on the exact failing case before the run restarted.
@@ -43,6 +54,30 @@ MV           10
 ```
 
 In sample, MVSK gives up a little mean (9.4% vs 10.0%) to buy more skewness and near-zero excess kurtosis at the same volatility. The study asks whether that trade still pays out of sample. It does not. Tests: `Rscript tests/run_tests.R` (add `--coverage` for line coverage).
+
+## External cross-check
+
+The engine's solutions were re-derived on the quick-start data with independent tools ([`examples/cross_check.R`](examples/cross_check.R), then [`examples/cross_check_scipy.py`](examples/cross_check_scipy.py)):
+
+| Check | Engine | External | Utility gap (external − engine) | Max weight difference |
+|---|---|---|---|---|
+| MV portfolio | SOLNP, 20 starts | `quadprog` exact convex QP | 7.4 × 10⁻⁹ | 1.6 × 10⁻⁷ |
+| MVSK portfolio | SOLNP, 20 starts | SciPy SLSQP, 200 random starts, objective re-implemented in NumPy from its formula | 1.8 × 10⁻⁷ | 5.2 × 10⁻⁴ |
+| MVSK objective value | R engine | NumPy re-implementation, at the engine's weights | 1.4 × 10⁻¹⁷ | — |
+
+Both external optimisers land within the study's 10⁻⁵ materiality threshold of the engine's answer. The MVSK weights differ slightly more than the utility because the optimum is flat. Results: [`results/cross_check/`](results/cross_check/).
+
+### Timing
+
+One fit with K = 20 starts on a single core, using the quick-start data generator with T = 750 days. Measured while the v19 run occupied the other cores, so these are upper bounds:
+
+| N | MV fit | MVSK fit | Valid starts |
+|---|---|---|---|
+| 20 | 1.8 s | 2.0 s | 20 / 20 |
+| 50 | 4.6 s | 8.5 s | 20 / 20 |
+| 100 | 13.0 s | 22.4 s | 20 / 20 |
+
+The full study is 139,700 fits plus the bootstrap and placebos, which took about 2–3 days on 8 workers.
 
 ## Main result
 
@@ -95,9 +130,9 @@ Scope: a research test of whether higher-moment portfolio objectives add value o
 | ID | Area | Finding | Severity | Status | Evidence |
 |---|---|---|---|---|---|
 | F1 | Optimiser (v17) | Random starts were sparse and on the boundary. In every audited episode only 1 of 8 starts converged, and better optima existed in 4 of 20 episodes (up to 13% of utility) | High | Fixed in v18: 20 strictly interior deterministic starts, 18/20 rule | [`v17_quick_validation_SUMMARY.txt`](validation_reference/v17_quick_validation_SUMMARY.txt) |
-| F2 | Optimiser | A non-convex problem has no guarantee of a global optimum | Medium | Mitigated: the 20-vs-40-start saturation gate on 27 fresh episodes found a max gap of 1.2 × 10⁻⁷ against a 10⁻⁵ threshold | [`solver_gate_20v40/`](results/gates/solver_gate_20v40/SOLVER_GATE_STATUS.txt) |
+| F2 | Optimiser | A non-convex problem has no guarantee of a global optimum | Medium | Mitigated: the 20-vs-40-start saturation gate on 27 fresh episodes found a max gap of 1.2 × 10⁻⁷ against a 10⁻⁵ threshold. SciPy SLSQP from 200 starts finds no material improvement either | [`solver_gate_20v40/`](results/gates/solver_gate_20v40/SOLVER_GATE_STATUS.txt), [cross-check](#external-cross-check) |
 | F3 | Optimiser | The first full v18 run stopped on one fit with 17 of 20 valid starts | Medium | Fixed without relaxing the rule: deterministic rescue, then replay of the exact failure, which reached 20/20 and was confirmed against K = 40 | [`known_failure_replay/`](results/gates/known_failure_replay/KNOWN_FAILURE_REPLAY_STATUS.txt) |
-| F4 | Benchmark | MV solved by SOLNP could differ from the true MV optimum | Low | Fixed: checked against an exact convex QP, max gap 3.3 × 10⁻⁷ | [`solver_gate_20v40/`](results/gates/solver_gate_20v40/SOLVER_GATE_STATUS.txt) |
+| F4 | Benchmark | MV solved by SOLNP could differ from the true MV optimum | Low | Fixed: checked against an exact convex QP, max gap 3.3 × 10⁻⁷, and again with `quadprog` in the cross-check (7.4 × 10⁻⁹) | [`solver_gate_20v40/`](results/gates/solver_gate_20v40/SOLVER_GATE_STATUS.txt), [cross-check](#external-cross-check) |
 | F5 | Reporting | The report stage crashed after the optimiser had finished | Low | Fixed: patched `03_report_plus.R`; optimiser outputs unaffected | [`PATCH_NOTES.md`](docs/PATCH_NOTES.md) |
 | F6 | Pipeline | `RUN_ALL.R` would not resume after a crash, because `FAILED/INCOMPLETE` matched `COMPLETE` | Low | Fixed (2026-12-15) | [`PATCH_NOTES.md`](docs/PATCH_NOTES.md) |
 | F7 | Reproducibility | Could the published numbers be produced again? | — | Verified: a clean rerun matched 24,194 of 24,272 files byte for byte, including every table | [Reproduce](#reproduce) |
@@ -111,7 +146,7 @@ Scope: a research test of whether higher-moment portfolio objectives add value o
 RUN_ALL.R, RUN_ALL.bat     one-command pipeline: self-test → gates → pilot → full run → reports → audit
 scripts/                   experiment engine (mvsk_full_universe_experiment_v18_STRICT_SOLVER.R) and gate/report/audit stages
 docs/                      frozen protocol, gate rationale, patch notes, output catalogue, protocol history
-examples/quick_start.R     one MVSK and one MV fit on simulated data (seconds)
+examples/                  quick_start.R (one MVSK and one MV fit, seconds); cross_check.R + cross_check_scipy.py (quadprog / SciPy)
 tests/                     testthat tests of the engine; run_tests.R --coverage writes the coverage badge
 validation_reference/      episodes used by earlier solver gates (kept out of the fresh 20-vs-40 gate)
 data/                      membership files, provenance, input hashes (no price data, see data/README.md)
