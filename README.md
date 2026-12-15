@@ -1,0 +1,93 @@
+# Does skewness and kurtosis help? MVSK vs mean–variance, out of sample
+
+**Short answer: no.** Adding skewness and kurtosis to the portfolio objective (mean–variance–skewness–kurtosis, MVSK) did not beat plain mean–variance (MV) out of sample on S&P 500 stocks. Across 9 cells (3 train/hold designs × 3 portfolio sizes), MVSK had a higher mean return in **4 of 9** and a higher Sharpe ratio in **1 of 9**, and none of those differences survives multiplicity control. MVSK had **deeper drawdowns in all 9 cells**. That difference is significant after global Holm adjustment for the 20-stock portfolios in two designs: 3y/3m (p = 0.011) and 5y/6m (p = 0.016). The real higher-moment signal does no better than 19 information placebos, which shuffle which stock gets which higher-moment estimate.
+
+The experiment is built to make that negative result believable: 100 persistent random universes drawn from point-in-time S&P 500 membership, 3 horizons, a 5,000-draw hierarchical bootstrap, multiplicity-adjusted p-values, and a **numerical protocol that stops the run rather than let a weak optimiser through**. That protocol has a predeclared 18-of-20 converged-start rule and a 20-vs-40-start saturation gate. When the full run hit a fit with only 17 of 20 valid starts, the rule was not relaxed. A deterministic rescue was added and proven on the exact failing case before the run restarted.
+
+![Primary MVSK − MV estimates with bootstrap intervals](results/report/figures/01_primary_forest.png)
+
+## Main result
+
+The table shows MVSK − MV per holding episode, averaged over 100 universes. Return and Sharpe are annualised within each episode. Drawdown = −(max drawdown), so a negative value means MVSK fell further. p_global is the Holm-adjusted p-value across all 27 primary tests.
+
+| Design | N | Return | p_global | Sharpe | p_global | Drawdown | p_global |
+|---|---|---|---|---|---|---|---|
+| 3y train / 3m hold | 20 | +0.43 pp | 1.00 | −0.050 | 1.00 | **−0.29 pp** | **0.011** |
+| 3y train / 3m hold | 50 | −0.44 pp | 1.00 | −0.067 | 1.00 | −0.18 pp | 0.41 |
+| 3y train / 3m hold | 100 | −0.89 pp | 1.00 | −0.076 | 1.00 | −0.14 pp | 1.00 |
+| 5y train / 6m hold | 20 | +0.30 pp | 1.00 | −0.039 | 1.00 | **−0.71 pp** | **0.016** |
+| 5y train / 6m hold | 50 | −0.33 pp | 1.00 | −0.075 | 1.00 | −0.49 pp | 1.00 |
+| 5y train / 6m hold | 100 | −1.67 pp | 1.00 | −0.153 | 0.73 | −0.69 pp | 0.34 |
+| 5y train / 12m hold | 20 | +0.92 pp | 1.00 | +0.000 | 1.00 | −0.76 pp | 0.80 |
+| 5y train / 12m hold | 50 | +0.69 pp | 1.00 | −0.027 | 1.00 | −0.62 pp | 1.00 |
+| 5y train / 12m hold | 100 | −0.06 pp | 1.00 | −0.077 | 1.00 | −0.85 pp | 0.73 |
+
+Source: [`results/report/tables/Table_2_primary_MVSK_vs_MV.csv`](results/report/tables/Table_2_primary_MVSK_vs_MV.csv), which also has the 95% bootstrap intervals, raw p-values, within-family Holm p-values and episode win rates. The write-up is in [`PAPER.md`](PAPER.md).
+
+## Why this result is worth having
+
+Several studies report MVSK gains. Many are in-sample, use few assets, or use structured co-moment estimators. Positive results also get published far more often than null ones. This is a counterweight: a null result with the hypotheses fixed before the run, 100 random universes, multiple-testing control, and an information placebo (shuffled higher-moment estimates). As far as I know that placebo is rarely run, and it is what tests whether MVSK uses real information at all.
+
+## What was tested
+
+| | |
+|---|---|
+| Models | MVSK with shrunk empirical moments (ξ = 2) vs MV. Secondary: MVS, MVK, equal weight |
+| Constraints | long-only, fully invested, 15% cap per stock, 10 bp cost per dollar traded |
+| Universe | 100 persistent random tracks for each N ∈ {20, 50, 100}, from S&P 500 membership replayed at exact effective dates. Tracks are stratified by sector × liquidity tercile, and a name is replaced only when it becomes ineligible |
+| Designs | 3y/3m (46 rebalances), 5y/6m (23), 5y/12m (11), 2015-01 to 2026-09 |
+| Inference | paired hierarchical bootstrap (time blocks × whole tracks), B = 5,000, Holm within family and globally |
+| Placebos | 19 shuffles of higher-moment identities that keep μ and Σ (5y/6m, N = 50) |
+| Optimiser | SOLNP, 20 deterministic interior start families, at least 18/20 valid, deterministic rescue. 139,700 fits, 0 fallbacks |
+
+## Numerical protocol (why the null result can be trusted)
+
+MVSK is non-convex. A weak optimiser could make MVSK look worse, or better, than it really is. So the run has to pass these gates before it is allowed to start:
+
+1. **20-vs-40 saturation gate.** On 27 fresh episodes, the 20-start production search was compared with a 40-start reference whose first 20 starts are the same. The 40-start search never found a materially better optimum: max gap 1.2 × 10⁻⁷ against a 10⁻⁵ threshold. MV-by-SOLNP also matched an exact convex QP to 3.3 × 10⁻⁷. → [`results/gates/solver_gate_20v40/`](results/gates/solver_gate_20v40/SOLVER_GATE_STATUS.txt)
+2. **Known-failure replay.** The first full run stopped itself on one fit with 17/20 valid starts. Instead of lowering the predeclared 18/20 rule, failed start families are now re-polished from fixed interior points, with the same objective and tolerances. The gate must reproduce the 17/20 failure, repair it (to 20/20) and confirm that 40 starts do no better (gap 8.2 × 10⁻⁹). → [`results/gates/known_failure_replay/`](results/gates/known_failure_replay/KNOWN_FAILURE_REPLAY_STATUS.txt)
+3. **End-to-end pilot** (U = 2, B = 199) before the full U = 100, B = 5,000 run. → [`results/gates/pilot_gate/`](results/gates/pilot_gate/PILOT_GATE_STATUS.txt)
+
+In the full run, the rescue was needed in 83 of 139,700 fits (0.06%). After rescue every fit had 20/20 valid starts, and the largest feasibility error was 5.8 × 10⁻¹³. → [`results/audit/FINAL_AUDIT.txt`](results/audit/FINAL_AUDIT.txt). The history of how the protocol got here is in [`docs/PROTOCOL_HISTORY.md`](docs/PROTOCOL_HISTORY.md).
+
+## Repository layout
+
+```
+RUN_ALL.R, RUN_ALL.bat     one-command pipeline: self-test → gates → pilot → full run → reports → audit
+scripts/                   experiment engine (mvsk_full_universe_experiment_v18_STRICT_SOLVER.R) and gate/report/audit stages
+docs/                      frozen protocol, gate rationale, patch notes, output catalogue, protocol history
+validation_reference/      episodes used by earlier solver gates (kept out of the fresh 20-vs-40 gate)
+data/                      membership files, provenance, input hashes (no price data, see data/README.md)
+results/report/            Tables 1–9, figures, non-technical summary
+results/report_plus/       solver, rescue, stability and placebo diagnostics (tables under 1 MB)
+results/audit/             final audit, frozen model spec, code and input hashes, sessionInfo
+results/gates/             gate evidence and the original run logs
+```
+
+## Reproduce
+
+Requirements: R 4.6 with `Rsolnp`, `corpcor`, `quadprog`, `digest`, `ggplot2`, `scales`, `zoo`, `future`, `future.apply` (and optionally `gganimate` and `gifski`). The versions used are in [`results/audit/sessionInfo.txt`](results/audit/sessionInfo.txt).
+
+The price inputs are not in this repository (see [`data/README.md`](data/README.md)). With the frozen inputs in place:
+
+```powershell
+$env:MVSK_PROJECT_DIR = "C:/path/to/project"   # must contain mvsk_v17_FINAL/free_inputs_exact (+ v17 checkpoints for the gates)
+Rscript RUN_ALL.R
+```
+
+All outputs are written under `MVSK_PROJECT_DIR`. The full run takes about 2–3 days on 8 workers. The gates and pilot take about 1 hour.
+
+- **Integrity:** the engine's SHA-256 (`9db6de0e…`) and the input hashes are recorded in [`results/audit/file_hashes.csv`](results/audit/file_hashes.csv) and [`data/INPUT_HASHES.csv`](data/INPUT_HASHES.csv). `RUN_ALL.R` refuses to mix checkpoints from a different code or protocol version.
+- **Seeds:** bootstrap seeds include the output folder name, so keep the full run's folder named `mvsk_v18_FINAL_RESCUE` to reproduce the p-values exactly.
+- **Reproduction check:** a clean, unattended rerun of `RUN_ALL.R` into a new folder (2026-11-29 to 2026-12-03) reproduced the published run. 24,194 of 24,272 files are byte-identical, including every report table (Tables 1–9), `all_designs_multiplicity.csv`, the final audit and all 174 result CSVs. The 78 that differ hold run timestamps or folder paths: progress logs, status files, checkpoint state, `model_freeze.R`, `sessionInfo.txt`, file manifests, and figure files that embed creation dates. All gates passed again; the known-failure replay outputs are identical.
+- **Report patch:** `scripts/03_report_plus.R` differs from the hash in `PACKAGE_MANIFEST.csv`. The original report stage crashed after the optimiser finished, and this patched version produced the published `REPORT_PLUS`. The optimiser outputs are unaffected (see `docs/PATCH_NOTES.md`).
+
+## Data and limitations
+
+This is a **free-data approximation, not a CRSP-grade study** (status label `FREE_DATA_APPROXIMATION_NOT_PAPER_GRADE`). Membership comes from Wikipedia's S&P 500 change history replayed at exact effective dates. Prices come from Yahoo Finance adjusted closes. The data has no delisting returns, tickers stand in for permanent identifiers, ADV is used as a size proxy, and Yahoo is missing some dead tickers, so survivorship bias remains. Those biases affect MVSK and MV alike, so they are unlikely to reverse a comparison between the two. A CRSP version would firm up the result, but it is listed as future work.
+
+The hypotheses were locked on 2026-09-10/11, but the test window does not post-date the lock. This is therefore a historical robustness test, not prospective confirmation. The mechanism regressions are exploratory.
+
+## Licence
+
+Code: MIT (see `LICENSE`). Third-party data stays under its provider's terms: the Wikipedia-derived membership files are CC BY-SA 4.0, and Yahoo Finance data is not redistributed.

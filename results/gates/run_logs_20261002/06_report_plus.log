@@ -1,0 +1,3 @@
+Error in eval(predvars, data, env) : object 'N' not found
+Calls: aggregate ... eval -> <Anonymous> -> model.frame.default -> eval -> eval
+Execution halted

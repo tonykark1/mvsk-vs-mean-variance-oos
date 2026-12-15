@@ -1,0 +1,10 @@
+FULL RUN AUTHORIZED
+production K: 20
+solver gate: C:/Users/tonyk/Desktop/work/gemi/mvsk_v18_SOLVER_GATE_20v40_RESCUE
+known failure replay: C:/Users/tonyk/Desktop/work/gemi/mvsk_v18_KNOWN_FAILURE_REPLAY_RESCUE
+pilot gate: C:/Users/tonyk/Desktop/work/gemi/mvsk_v18_SMOKE_K20_RESCUE/PILOT_GATE
+authorized at: 2026-10-02 18:50:41.179866
+The 18/20 rule was NOT lowered. Failed start families are deterministically polished
+from interior points, nonconverged solutions remain ineligible, and the exact prior
+17/20 failure class must be resolved and benchmarked against K=40 before full launch.
+This does not prove global optimality.

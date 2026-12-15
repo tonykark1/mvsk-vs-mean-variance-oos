@@ -1,0 +1,6 @@
+Started 2026-10-02 18:00:44.272713
+Package C:/Users/tonyk/Desktop/work/gemi/mvsk_v18_final_rescue_smoke_to_full
+Project C:/Users/tonyk/Desktop/work/gemi
+Input mode free_exact_reuse
+Input C:/Users/tonyk/Desktop/work/gemi/mvsk_v17_FINAL/free_inputs_exact
+v17 C:/Users/tonyk/Desktop/work/gemi/mvsk_v17_FINAL

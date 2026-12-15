@@ -1,0 +1,11 @@
+FREE-DATA INTERPRETATION WARNING
+
+This completed run is a credential-free robustness experiment.
+It reconstructs S&P 500 membership at exact effective dates for every experiment cutoff.
+Yahoo Finance adjusted prices/volume are used. It is broader than a fixed current-survivor list, but historical Yahoo availability is incomplete and it remains
+subject to survivorship/data-availability bias. It is NOT a
+CRSP-quality all-US-equity experiment and does not have complete delisting
+returns or true permanent security identifiers.
+
+Treat economic results as portfolio-project evidence, not publication-grade
+proof of survivorship-free generalization across all US common equities.

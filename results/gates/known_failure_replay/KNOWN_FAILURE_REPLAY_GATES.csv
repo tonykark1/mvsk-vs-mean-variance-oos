@@ -1,0 +1,8 @@
+"gate","pass","detail"
+"reproduced the prior <18/20 primary-convergence failure class",TRUE,"U= 50 model= MVS_EMP_XI2 primary= 17 /20"
+"deterministic rescue restored at least 18/20 valid starts",TRUE,"final= 20 /20"
+"at least one failed primary start was actually rescued",TRUE,"rescued= 3"
+"20-start production is exact prefix of 40-start reference",TRUE,"TRUE"
+"40-start reference retains at least 36/40 valid starts",TRUE,"final= 40 /40"
+"best-of-40 does not materially beat repaired best-of-20",TRUE,"gap= 8.195742e-09"
+"selected repaired production solution has convergence 0",TRUE,"best_start= 11"

@@ -1,0 +1,22 @@
+# price data (not redistributable) and frozen inputs
+data/returns.csv
+data/security_master.csv
+data/calendar.csv
+**/free_inputs_exact/
+free_data_cache/
+
+# run outputs (GBs of checkpoints)
+mvsk_v17_FINAL/
+mvsk_v18_*/
+**/US/
+*.rds
+
+# misc
+*.zip
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+
+# private drafts (LinkedIn etc.)
+drafts/

@@ -1,0 +1,57 @@
+Parallel SOLNP verification PASS: best_start=4; max |weight difference|=0e+00
+[20v40 FRESH] 1/27 3y_3m period=22 N=20 U=33 | COMPUTED
+[20v40 FRESH] 2/27 3y_3m period=39 N=20 U=66 | COMPUTED
+[20v40 FRESH] 3/27 3y_3m period=34 N=20 U=13 | COMPUTED
+[20v40 FRESH] 4/27 3y_3m period=21 N=50 U=85 | COMPUTED
+[20v40 FRESH] 5/27 3y_3m period=38 N=50 U=60 | COMPUTED
+[20v40 FRESH] 6/27 3y_3m period=46 N=50 U=79 | COMPUTED
+[20v40 FRESH] 7/27 3y_3m period=33 N=100 U=28 | COMPUTED
+[20v40 FRESH] 8/27 3y_3m period=10 N=100 U=58 | COMPUTED
+[20v40 FRESH] 9/27 3y_3m period=39 N=100 U=86 | COMPUTED
+[20v40 FRESH] 10/27 5y_6m period=14 N=20 U=18 | COMPUTED
+[20v40 FRESH] 11/27 5y_6m period=2 N=20 U=95 | COMPUTED
+[20v40 FRESH] 12/27 5y_6m period=11 N=20 U=10 | COMPUTED
+[20v40 FRESH] 13/27 5y_6m period=6 N=50 U=13 | COMPUTED
+[20v40 FRESH] 14/27 5y_6m period=7 N=50 U=29 | COMPUTED
+[20v40 FRESH] 15/27 5y_6m period=4 N=50 U=9 | COMPUTED
+[20v40 FRESH] 16/27 5y_6m period=4 N=100 U=99 | COMPUTED
+[20v40 FRESH] 17/27 5y_6m period=22 N=100 U=35 | COMPUTED
+[20v40 FRESH] 18/27 5y_6m period=3 N=100 U=90 | COMPUTED
+[20v40 FRESH] 19/27 5y_12m period=8 N=20 U=31 | COMPUTED
+[20v40 FRESH] 20/27 5y_12m period=6 N=20 U=94 | COMPUTED
+[20v40 FRESH] 21/27 5y_12m period=4 N=20 U=90 | COMPUTED
+[20v40 FRESH] 22/27 5y_12m period=3 N=50 U=46 | COMPUTED
+[20v40 FRESH] 23/27 5y_12m period=11 N=50 U=57 | COMPUTED
+[20v40 FRESH] 24/27 5y_12m period=1 N=50 U=8 | COMPUTED
+[20v40 FRESH] 25/27 5y_12m period=6 N=100 U=29 | COMPUTED
+[20v40 FRESH] 26/27 5y_12m period=10 N=100 U=13 | COMPUTED
+[20v40 FRESH] 27/27 5y_12m period=9 N=100 U=100 | COMPUTED
+MVSK v18 FINAL 20-vs-40 SOLVER GATE
+VERDICT: PASS
+FROZEN PRODUCTION K: 20
+REFERENCE K: 40
+
+[PASS] 27 fresh validation episodes present - 27
+[PASS] fresh episodes exclude all prior 20 calibration + 18 holdout episodes - excluded prior keys= 38
+[PASS] first 20 starts are exact prefix of 40-start reference - 27 of 27
+[PASS] all 40 generated starts strictly interior - min start weight=0.001061; max start weight=0.1386
+[PASS] no exact-zero starts - 0
+[PASS] no at-cap starts - 0
+[PASS] deterministic rescue protocol is active - returned_mix= 0.85 start_mix= 0.9,0.75,0.5
+[PASS] at least 18/20 valid production starts in every episode - primary min= 20 final min= 20 rescued total= 0
+[PASS] at least 36/40 valid reference starts in every episode - min= 40 median= 40
+[PASS] best-of-40 never materially beats best-of-20 - max gap= 1.16639e-07 material misses= 0
+[PASS] 40-start reference locally stable under perturbations - max local improvement -4.93189e-07
+[PASS] MV SOLNP agrees with convex QP - max QP gain 3.29502e-07
+
+Production primary-valid minimum: 20
+Production post-rescue valid minimum: 20
+Total rescued production start families: 0
+Median first K within material threshold: 1
+Maximum first K within material threshold: 4
+Median best-basin rediscoveries among first 20: 18
+Episodes where production found the reference basin at least twice: 27 / 27
+
+Passing means the corrected 20-start production search is empirically saturated
+against a 40-start search on episodes not used in either previous solver gate.
+It does NOT prove global optimality.

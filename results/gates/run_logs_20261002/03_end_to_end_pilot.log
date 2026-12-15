@@ -1,0 +1,215 @@
+Using immutable existing exact-PIT inputs directly; no network and no data rebuild.
+Self-tests passed
+SOLNP multistarts: 8 persistent PSOCK workers; one BLAS/OpenMP thread per worker.
+Parallel SOLNP verification PASS: best_start=4; max |weight difference|=0e+00
+3y_3m period 1/46 population=376
+[3y_3m] 1/276 (0.36%) | period 1/46 | N=20 U=1/2 | COMPUTED | ETA≈5m 38s
+[3y_3m] 5/276 (1.81%) | period 1/46 | N=100 U=1/2 | COMPUTED | ETA≈13m 26s
+3y_3m period 2/46 population=385
+[3y_3m] 10/276 (3.62%) | period 2/46 | N=50 U=2/2 | COMPUTED | ETA≈13m 16s
+3y_3m period 3/46 population=386
+[3y_3m] 15/276 (5.43%) | period 3/46 | N=50 U=1/2 | COMPUTED | ETA≈14m 35s
+3y_3m period 4/46 population=387
+[3y_3m] 20/276 (7.25%) | period 4/46 | N=20 U=2/2 | COMPUTED | ETA≈14m 50s
+3y_3m period 5/46 population=394
+[3y_3m] 25/276 (9.06%) | period 5/46 | N=20 U=1/2 | COMPUTED | ETA≈15m 24s
+[3y_3m] 30/276 (10.87%) | period 5/46 | N=100 U=2/2 | COMPUTED | ETA≈15m 48s
+3y_3m period 6/46 population=397
+[3y_3m] 35/276 (12.68%) | period 6/46 | N=100 U=1/2 | COMPUTED | ETA≈15m 35s
+3y_3m period 7/46 population=407
+[3y_3m] 40/276 (14.49%) | period 7/46 | N=50 U=2/2 | COMPUTED | ETA≈15m 20s
+3y_3m period 8/46 population=412
+[3y_3m] 45/276 (16.30%) | period 8/46 | N=50 U=1/2 | COMPUTED | ETA≈14m 59s
+3y_3m period 9/46 population=412
+[3y_3m] 50/276 (18.12%) | period 9/46 | N=20 U=2/2 | COMPUTED | ETA≈14m 55s
+3y_3m period 10/46 population=417
+[3y_3m] 55/276 (19.93%) | period 10/46 | N=20 U=1/2 | COMPUTED | ETA≈14m 30s
+[3y_3m] 60/276 (21.74%) | period 10/46 | N=100 U=2/2 | COMPUTED | ETA≈14m 14s
+3y_3m period 11/46 population=420
+[3y_3m] 65/276 (23.55%) | period 11/46 | N=100 U=1/2 | COMPUTED | ETA≈14m 02s
+3y_3m period 12/46 population=424
+[3y_3m] 70/276 (25.36%) | period 12/46 | N=50 U=2/2 | COMPUTED | ETA≈13m 45s
+3y_3m period 13/46 population=427
+[3y_3m] 75/276 (27.17%) | period 13/46 | N=50 U=1/2 | COMPUTED | ETA≈13m 33s
+3y_3m period 14/46 population=432
+[3y_3m] 80/276 (28.99%) | period 14/46 | N=20 U=2/2 | COMPUTED | ETA≈13m 10s
+3y_3m period 15/46 population=434
+[3y_3m] 85/276 (30.80%) | period 15/46 | N=20 U=1/2 | COMPUTED | ETA≈12m 52s
+[3y_3m] 90/276 (32.61%) | period 15/46 | N=100 U=2/2 | COMPUTED | ETA≈12m 20s
+3y_3m period 16/46 population=436
+[3y_3m] 95/276 (34.42%) | period 16/46 | N=100 U=1/2 | COMPUTED | ETA≈11m 49s
+3y_3m period 17/46 population=435
+[3y_3m] 100/276 (36.23%) | period 17/46 | N=50 U=2/2 | COMPUTED | ETA≈11m 31s
+3y_3m period 18/46 population=437
+[3y_3m] 105/276 (38.04%) | period 18/46 | N=50 U=1/2 | COMPUTED | ETA≈11m 18s
+3y_3m period 19/46 population=439
+[3y_3m] 110/276 (39.86%) | period 19/46 | N=20 U=2/2 | COMPUTED | ETA≈11m 02s
+3y_3m period 20/46 population=444
+[3y_3m] 115/276 (41.67%) | period 20/46 | N=20 U=1/2 | COMPUTED | ETA≈10m 55s
+[3y_3m] 120/276 (43.48%) | period 20/46 | N=100 U=2/2 | COMPUTED | ETA≈10m 50s
+3y_3m period 21/46 population=448
+[3y_3m] 125/276 (45.29%) | period 21/46 | N=100 U=1/2 | COMPUTED | ETA≈10m 36s
+3y_3m period 22/46 population=447
+[3y_3m] 130/276 (47.10%) | period 22/46 | N=50 U=2/2 | COMPUTED | ETA≈10m 20s
+3y_3m period 23/46 population=452
+[3y_3m] 135/276 (48.91%) | period 23/46 | N=50 U=1/2 | COMPUTED | ETA≈10m 00s
+3y_3m period 24/46 population=450
+[3y_3m] 140/276 (50.72%) | period 24/46 | N=20 U=2/2 | COMPUTED | ETA≈9m 31s
+3y_3m period 25/46 population=453
+[3y_3m] 145/276 (52.54%) | period 25/46 | N=20 U=1/2 | COMPUTED | ETA≈9m 00s
+[3y_3m] 150/276 (54.35%) | period 25/46 | N=100 U=2/2 | COMPUTED | ETA≈8m 32s
+3y_3m period 26/46 population=456
+[3y_3m] 155/276 (56.16%) | period 26/46 | N=100 U=1/2 | COMPUTED | ETA≈8m 13s
+3y_3m period 27/46 population=458
+[3y_3m] 160/276 (57.97%) | period 27/46 | N=50 U=2/2 | COMPUTED | ETA≈7m 50s
+3y_3m period 28/46 population=458
+[3y_3m] 165/276 (59.78%) | period 28/46 | N=50 U=1/2 | COMPUTED | ETA≈7m 11s
+3y_3m period 29/46 population=461
+[3y_3m] 170/276 (61.59%) | period 29/46 | N=20 U=2/2 | COMPUTED | ETA≈6m 45s
+3y_3m period 30/46 population=469
+[3y_3m] 175/276 (63.41%) | period 30/46 | N=20 U=1/2 | COMPUTED | ETA≈14m 01s
+[3y_3m] 180/276 (65.22%) | period 30/46 | N=100 U=2/2 | COMPUTED | ETA≈13m 08s
+3y_3m period 31/46 population=470
+[3y_3m] 185/276 (67.03%) | period 31/46 | N=100 U=1/2 | COMPUTED | ETA≈12m 15s
+3y_3m period 32/46 population=472
+[3y_3m] 190/276 (68.84%) | period 32/46 | N=50 U=2/2 | COMPUTED | ETA≈11m 26s
+3y_3m period 33/46 population=476
+[3y_3m] 195/276 (70.65%) | period 33/46 | N=50 U=1/2 | COMPUTED | ETA≈10m 41s
+3y_3m period 34/46 population=479
+[3y_3m] 200/276 (72.46%) | period 34/46 | N=20 U=2/2 | COMPUTED | ETA≈9m 57s
+3y_3m period 35/46 population=481
+[3y_3m] 205/276 (74.28%) | period 35/46 | N=20 U=1/2 | COMPUTED | ETA≈3m 41s
+[3y_3m] 210/276 (76.09%) | period 35/46 | N=100 U=2/2 | COMPUTED | ETA≈3m 16s
+3y_3m period 36/46 population=478
+[3y_3m] 215/276 (77.90%) | period 36/46 | N=100 U=1/2 | COMPUTED | ETA≈2m 58s
+3y_3m period 37/46 population=482
+[3y_3m] 220/276 (79.71%) | period 37/46 | N=50 U=2/2 | COMPUTED | ETA≈2m 38s
+3y_3m period 38/46 population=481
+[3y_3m] 225/276 (81.52%) | period 38/46 | N=50 U=1/2 | COMPUTED | ETA≈2m 21s
+3y_3m period 39/46 population=484
+[3y_3m] 230/276 (83.33%) | period 39/46 | N=20 U=2/2 | COMPUTED | ETA≈2m 04s
+3y_3m period 40/46 population=483
+[3y_3m] 235/276 (85.14%) | period 40/46 | N=20 U=1/2 | COMPUTED | ETA≈1m 52s
+[3y_3m] 240/276 (86.96%) | period 40/46 | N=100 U=2/2 | COMPUTED | ETA≈1m 38s
+3y_3m period 41/46 population=487
+[3y_3m] 245/276 (88.77%) | period 41/46 | N=100 U=1/2 | COMPUTED | ETA≈1m 24s
+3y_3m period 42/46 population=487
+[3y_3m] 250/276 (90.58%) | period 42/46 | N=50 U=2/2 | COMPUTED | ETA≈1m 11s
+3y_3m period 43/46 population=489
+[3y_3m] 255/276 (92.39%) | period 43/46 | N=50 U=1/2 | COMPUTED | ETA≈0m 58s
+3y_3m period 44/46 population=492
+[3y_3m] 260/276 (94.20%) | period 44/46 | N=20 U=2/2 | COMPUTED | ETA≈0m 45s
+3y_3m period 45/46 population=493
+[3y_3m] 265/276 (96.01%) | period 45/46 | N=20 U=1/2 | COMPUTED | ETA≈0m 31s
+[3y_3m] 270/276 (97.83%) | period 45/46 | N=100 U=2/2 | COMPUTED | ETA≈0m 17s
+3y_3m period 46/46 population=495
+[3y_3m] 275/276 (99.64%) | period 46/46 | N=100 U=1/2 | COMPUTED | ETA≈0m 03s
+[3y_3m] 276/276 (100.00%) | period 46/46 | N=100 U=2/2 | COMPUTED | ETA≈0m 00s
+SOLNP multistarts: 8 persistent PSOCK workers; one BLAS/OpenMP thread per worker.
+Parallel SOLNP verification PASS: best_start=4; max |weight difference|=0e+00
+5y_6m period 1/23 population=368
+[5y_6m] 1/138 (0.72%) | period 1/23 | N=20 U=1/2 | COMPUTED | ETA≈3m 26s
+[5y_6m] 5/138 (3.62%) | period 1/23 | N=100 U=1/2 | COMPUTED | ETA≈7m 51s
+5y_6m period 2/23 population=376
+[5y_6m] 10/138 (7.25%) | period 2/23 | N=50 U=2/2 | COMPUTED | ETA≈7m 38s
+5y_6m period 3/23 population=384
+[5y_6m] 15/138 (10.87%) | period 3/23 | N=50 U=1/2 | COMPUTED | ETA≈8m 01s
+5y_6m period 4/23 population=396
+[5y_6m] 20/138 (14.49%) | period 4/23 | N=20 U=2/2 | COMPUTED | ETA≈7m 57s
+5y_6m period 5/23 population=402
+[5y_6m] 25/138 (18.12%) | period 5/23 | N=20 U=1/2 | COMPUTED | ETA≈8m 00s
+[5y_6m] 30/138 (21.74%) | period 5/23 | N=100 U=2/2 | COMPUTED | ETA≈8m 02s
+5y_6m period 6/23 population=410
+[5y_6m] 35/138 (25.36%) | period 6/23 | N=100 U=1/2 | COMPUTED | ETA≈7m 59s
+5y_6m period 7/23 population=416
+[5y_6m] 40/138 (28.99%) | period 7/23 | N=50 U=2/2 | COMPUTED | ETA≈7m 43s
+5y_6m period 8/23 population=426
+[5y_6m] 45/138 (32.61%) | period 8/23 | N=50 U=1/2 | COMPUTED | ETA≈7m 17s
+5y_6m period 9/23 population=427
+[5y_6m] 50/138 (36.23%) | period 9/23 | N=20 U=2/2 | COMPUTED | ETA≈6m 55s
+5y_6m period 10/23 population=432
+[5y_6m] 55/138 (39.86%) | period 10/23 | N=20 U=1/2 | COMPUTED | ETA≈6m 31s
+[5y_6m] 60/138 (43.48%) | period 10/23 | N=100 U=2/2 | COMPUTED | ETA≈6m 06s
+5y_6m period 11/23 population=442
+[5y_6m] 65/138 (47.10%) | period 11/23 | N=100 U=1/2 | COMPUTED | ETA≈5m 32s
+5y_6m period 12/23 population=446
+[5y_6m] 70/138 (50.72%) | period 12/23 | N=50 U=2/2 | COMPUTED | ETA≈5m 08s
+5y_6m period 13/23 population=449
+[5y_6m] 75/138 (54.35%) | period 13/23 | N=50 U=1/2 | COMPUTED | ETA≈4m 51s
+5y_6m period 14/23 population=455
+[5y_6m] 80/138 (57.97%) | period 14/23 | N=20 U=2/2 | COMPUTED | ETA≈4m 31s
+5y_6m period 15/23 population=459
+[5y_6m] 85/138 (61.59%) | period 15/23 | N=20 U=1/2 | COMPUTED | ETA≈4m 14s
+[5y_6m] 90/138 (65.22%) | period 15/23 | N=100 U=2/2 | COMPUTED | ETA≈3m 52s
+5y_6m period 16/23 population=464
+[5y_6m] 95/138 (68.84%) | period 16/23 | N=100 U=1/2 | COMPUTED | ETA≈3m 29s
+5y_6m period 17/23 population=471
+[5y_6m] 100/138 (72.46%) | period 17/23 | N=50 U=2/2 | COMPUTED | ETA≈3m 04s
+5y_6m period 18/23 population=474
+[5y_6m] 105/138 (76.09%) | period 18/23 | N=50 U=1/2 | COMPUTED | ETA≈2m 37s
+5y_6m period 19/23 population=477
+[5y_6m] 110/138 (79.71%) | period 19/23 | N=20 U=2/2 | COMPUTED | ETA≈2m 12s
+5y_6m period 20/23 population=481
+[5y_6m] 115/138 (83.33%) | period 20/23 | N=20 U=1/2 | COMPUTED | ETA≈1m 47s
+[5y_6m] 120/138 (86.96%) | period 20/23 | N=100 U=2/2 | COMPUTED | ETA≈1m 23s
+5y_6m period 21/23 population=484
+[5y_6m] 125/138 (90.58%) | period 21/23 | N=100 U=1/2 | COMPUTED | ETA≈0m 59s
+5y_6m period 22/23 population=484
+[5y_6m] 130/138 (94.20%) | period 22/23 | N=50 U=2/2 | COMPUTED | ETA≈0m 36s
+5y_6m period 23/23 population=488
+[5y_6m] 135/138 (97.83%) | period 23/23 | N=50 U=1/2 | COMPUTED | ETA≈0m 13s
+[5y_6m] 138/138 (100.00%) | period 23/23 | N=100 U=2/2 | COMPUTED | ETA≈0m 00s
+SOLNP multistarts: 8 persistent PSOCK workers; one BLAS/OpenMP thread per worker.
+Parallel SOLNP verification PASS: best_start=4; max |weight difference|=0e+00
+5y_12m period 1/11 population=368
+[5y_12m] 1/66 (1.52%) | period 1/11 | N=20 U=1/2 | COMPUTED | ETA≈1m 24s
+[5y_12m] 5/66 (7.58%) | period 1/11 | N=100 U=1/2 | COMPUTED | ETA≈3m 18s
+5y_12m period 2/11 population=384
+[5y_12m] 10/66 (15.15%) | period 2/11 | N=50 U=2/2 | COMPUTED | ETA≈2m 58s
+5y_12m period 3/11 population=402
+[5y_12m] 15/66 (22.73%) | period 3/11 | N=50 U=1/2 | COMPUTED | ETA≈2m 58s
+5y_12m period 4/11 population=416
+[5y_12m] 20/66 (30.30%) | period 4/11 | N=20 U=2/2 | COMPUTED | ETA≈2m 52s
+5y_12m period 5/11 population=427
+[5y_12m] 25/66 (37.88%) | period 5/11 | N=20 U=1/2 | COMPUTED | ETA≈2m 42s
+[5y_12m] 30/66 (45.45%) | period 5/11 | N=100 U=2/2 | COMPUTED | ETA≈2m 27s
+5y_12m period 6/11 population=442
+[5y_12m] 35/66 (53.03%) | period 6/11 | N=100 U=1/2 | COMPUTED | ETA≈2m 08s
+5y_12m period 7/11 population=449
+[5y_12m] 40/66 (60.61%) | period 7/11 | N=50 U=2/2 | COMPUTED | ETA≈1m 49s
+5y_12m period 8/11 population=459
+[5y_12m] 45/66 (68.18%) | period 8/11 | N=50 U=1/2 | COMPUTED | ETA≈1m 30s
+5y_12m period 9/11 population=471
+[5y_12m] 50/66 (75.76%) | period 9/11 | N=20 U=2/2 | COMPUTED | ETA≈1m 09s
+5y_12m period 10/11 population=477
+[5y_12m] 55/66 (83.33%) | period 10/11 | N=20 U=1/2 | COMPUTED | ETA≈0m 47s
+[5y_12m] 60/66 (90.91%) | period 10/11 | N=100 U=2/2 | COMPUTED | ETA≈0m 26s
+5y_12m period 11/11 population=484
+[5y_12m] 65/66 (98.48%) | period 11/11 | N=100 U=1/2 | COMPUTED | ETA≈0m 04s
+[5y_12m] 66/66 (100.00%) | period 11/11 | N=100 U=2/2 | COMPUTED | ETA≈0m 00s
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+Report pack written to C:\Users\tonyk\Desktop\work\gemi\mvsk_v18_SMOKE_K20_RESCUE\REPORT
+Complete: C:\Users\tonyk\Desktop\work\gemi\mvsk_v18_SMOKE_K20_RESCUE

@@ -1,0 +1,8 @@
+"metric","value"
+"total_episodes",24000
+"production_starts",20
+"min_converged",20
+"median_converged",20
+"pct_all_selected",1
+"median_objective_spread",1.09526968598839e-06
+"max_objective_spread",0.0645180864164096

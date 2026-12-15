@@ -1,0 +1,10 @@
+FINAL NUMERICAL PROTOCOL
+production_K=20
+reference_K=40
+minimum_valid_production=18
+minimum_valid_reference=36
+material_gap_threshold=1e-5
+deterministic_rescue=true
+rescue_returned_mix=0.85
+rescue_start_mix=0.90,0.75,0.50
+solver_gate= C:/Users/tonyk/Desktop/work/gemi/mvsk_v18_SOLVER_GATE_20v40_RESCUE

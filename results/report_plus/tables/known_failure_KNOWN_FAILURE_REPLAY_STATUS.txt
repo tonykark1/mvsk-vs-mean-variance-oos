@@ -1,0 +1,15 @@
+MVSK v18 KNOWN-FAILURE REPLAY / DETERMINISTIC-RESCUE GATE
+VERDICT: PASS
+
+[PASS] reproduced the prior <18/20 primary-convergence failure class - U= 50 model= MVS_EMP_XI2 primary= 17 /20
+[PASS] deterministic rescue restored at least 18/20 valid starts - final= 20 /20
+[PASS] at least one failed primary start was actually rescued - rescued= 3
+[PASS] 20-start production is exact prefix of 40-start reference - TRUE
+[PASS] 40-start reference retains at least 36/40 valid starts - final= 40 /40
+[PASS] best-of-40 does not materially beat repaired best-of-20 - gap= 8.195742e-09
+[PASS] selected repaired production solution has convergence 0 - best_start= 11
+
+This gate does not lower the 18/20 rule. It verifies that the exact failure class
+that stopped the previous full run is repaired by deterministic polishing within
+the same 20 start families, and that a 40-start reference does not reveal a
+materially better basin on the repaired episode.

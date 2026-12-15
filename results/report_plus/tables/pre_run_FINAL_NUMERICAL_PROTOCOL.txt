@@ -1,0 +1,31 @@
+MVSK v18 FINAL 20-vs-40 NUMERICAL GATE WITH DETERMINISTIC RESCUE (PREDECLARED)
+
+Production starts: 20
+Reference starts: 40
+Fresh validation episodes: 3 per design x N cell = 27
+Minimum valid production starts: 18 / 20
+Minimum valid reference starts: 36 / 40
+Material best-of-40 minus best-of-20 utility threshold: 1e-05
+Descriptive basin rediscovery tolerance: 1e-06
+Local perturbation tolerance: 1e-06
+MV-vs-QP tolerance: 1e-05
+
+Fresh-set rule:
+  * Exclude all 20 original challenge episodes and all 18 episodes used in the adaptive-start holdout.
+  * Deterministically sample 3 new episodes from every horizon x N cell.
+  * The first 20 starts must be exactly the production prefix of the 40-start reference.
+
+Hard PASS requires:
+  * all 40 starts strictly interior;
+  * failed primary starts are deterministically polished within the same start family;
+  * nonconverged solutions never compete and the >=18/20 final-validity rule is unchanged;
+  * >=18/20 valid converged production starts in every fresh episode;
+  * >=36/40 valid converged reference starts in every fresh episode;
+  * zero fresh episodes with best-of-40 minus best-of-20 utility gap > 1e-5;
+  * reference solution locally stable under the predeclared perturbation test;
+  * SOLNP mean-variance agrees with independent convex quadprog;
+  * deterministic serial/parallel verification passes.
+
+Rediscovery counts and the full U_1...U_40 discovery curve are reported as diagnostics.
+Passing is evidence of empirical numerical saturation under this stress test.
+It is NOT a mathematical proof of the global optimum of the nonconvex MVSK objective.

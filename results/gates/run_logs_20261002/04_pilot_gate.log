@@ -1,0 +1,19 @@
+V18 END-TO-END PILOT GATE
+VERDICT: PASS
+
+[PASS] experiment completed - COMPLETE FREE_DATA_APPROXIMATION_NOT_PAPER_GRADE
+[PASS] all three designs completed - 3y_3m, 5y_6m, 5y_12m
+[PASS] all 480 pilot episode checkpoints exist - 480 / 480
+[PASS] same exact input hashes as v17 - v18 hashes: bb7fdf771798d680b02a91b3460bcb6daedc54ce393eb69509fb2e668639ea6c;0a97dd1cda7f8c1dc1b067fc75dde04ae23745326801f1da7f70141ea9d8d863;0a474be0355a4d73426b24e554bf556eb5df31c30f349be15d6881bd77f053a0;432401289ca425cf45c7fed367ae081e36883c9d5aa50c42ed0f4306db12e6eb
+[PASS] strict v18 selected multistart rule frozen - 2026-10-02_v18_K20_deterministic_rescue_gated
+[PASS] deterministic rescue protocol frozen - returned_mix= 0.85 start_mix= 0.9,0.75,0.5
+[PASS] no portfolio fallback - fallbacks= 0
+[PASS] every selected non-EW solution has convergence 0 - bad selected= 0
+[PASS] every saved start is strictly interior - per-start rows= 39320
+[PASS] at least 18/20 starts converged in every saved solver fit - K= 20 min converged= 20
+[PASS] solver feasibility residual <= 1e-6 - max 9.53e-14
+[PASS] U-convergence output exists for all designs - rows= 27
+[PASS] report pack generated - required tables= 6 / 6
+[PASS] primary report table populated for 3 designs x 3 N x 3 metrics - rows= 27
+
+This gate proves the corrected solver, exact input reuse, checkpoint/resume machinery, inference code and report generation work together on a small run. It does not establish the economic result and does not prove global optimality.
