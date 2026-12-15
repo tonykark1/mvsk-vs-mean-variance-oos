@@ -1,0 +1,7 @@
+# Keep code and data byte-exact on every OS: RUN_ALL.R and the engine check SHA-256 hashes.
+*.R   text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.md  text eol=lf
+*.png binary
+*.pdf binary
