@@ -1,0 +1,11 @@
+"metric","value"
+"solver fits",139700
+"production start count K",20
+"share with all K converged starts",0.999964209019327
+"minimum primary converged starts",9
+"minimum post-rescue converged starts",19
+"total rescued start families",1697
+"solver fits using rescue",1396
+"nonzero final convergence codes",5
+"max feasibility sum error",4.64406291200703e-13
+"primary MVSK episodes in REPORT_PLUS",24000

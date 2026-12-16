@@ -1,3 +1,0 @@
-## Follow-up: does a structured estimator rescue MVSK? (v19)
-
-[WRITE: one-sentence answer.] v19 reran the full study with one change: skewness and kurtosis come from a single-factor model instead of sample moments. The specification was frozen before the run. With factor moments, MVSK had a higher mean return than MV in {{RETURN_WINS}} of {{N_CELLS}} cells, a higher Sharpe ratio in {{SHARPE_WINS}} of {{N_CELLS}}, and a deeper drawdown in {{DD_WORSE}} of {{N_CELLS}}. Significant after global Holm adjustment: {{SIG_LIST}}. Against sample-moment MVSK on the same {{PAIRED_EPISODES}} episodes (exploratory): {{SECONDARY_SIG}}. Full write-up: [`v19_factor/README.md`](v19_factor/README.md).

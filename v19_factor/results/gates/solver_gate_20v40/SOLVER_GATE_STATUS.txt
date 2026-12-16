@@ -1,0 +1,29 @@
+MVSK v19 (single-factor HM) 20-vs-40 SOLVER GATE
+VERDICT: PASS
+FROZEN PRODUCTION K: 20
+REFERENCE K: 40
+
+[PASS] 27 fresh validation episodes present - 27
+[PASS] fresh episodes exclude all prior 20 calibration + 18 holdout episodes - excluded prior keys= 38
+[PASS] first 20 starts are exact prefix of 40-start reference - 27 of 27
+[PASS] all 40 generated starts strictly interior - min start weight=0.001061; max start weight=0.1386
+[PASS] no exact-zero starts - 0
+[PASS] no at-cap starts - 0
+[PASS] deterministic rescue protocol is active - returned_mix= 0.85 start_mix= 0.9,0.75,0.5
+[PASS] at least 18/20 valid production starts in every episode - primary min= 20 final min= 20 rescued total= 0
+[PASS] at least 36/40 valid reference starts in every episode - min= 40 median= 40
+[PASS] best-of-40 never materially beats best-of-20 - max gap= 6.119082e-08 material misses= 0
+[PASS] 40-start reference locally stable under perturbations - max local improvement -7.24604e-07
+[PASS] MV SOLNP agrees with convex QP - max QP gain 3.29502e-07
+
+Production primary-valid minimum: 20
+Production post-rescue valid minimum: 20
+Total rescued production start families: 0
+Median first K within material threshold: 1
+Maximum first K within material threshold: 16
+Median best-basin rediscoveries among first 20: 6
+Episodes where production found the reference basin at least twice: 22 / 27
+
+Passing means the corrected 20-start production search is empirically saturated
+against a 40-start search on episodes not used in either previous solver gate.
+It does NOT prove global optimality.

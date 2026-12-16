@@ -1,0 +1,5 @@
+SECONDARY (exploratory): MVSK_factor (v19) - MVSK_sample (v18), identical episodes
+Designs included: 3y_3m, 5y_6m, 5y_12m
+Tests: 27  Holm across these tests
+All 3 designs included
+Generated 2026-12-16 18:40:30

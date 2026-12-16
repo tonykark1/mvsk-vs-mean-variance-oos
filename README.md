@@ -10,7 +10,7 @@
 | **Models** | MVSK (shrunk sample moments, ξ = 2) vs mean–variance. Secondary: MVS, MVK, equal weight |
 | **Data** | S&P 500 point-in-time membership (Wikipedia change log) and Yahoo adjusted prices, 2015-01 to 2026-09. Free data, not CRSP |
 | **Evaluation** | 100 random universes × N ∈ {20, 50, 100} × 3 train/hold designs. Paired hierarchical bootstrap (B = 5,000), Holm correction over 27 primary tests, 19 information placebos |
-| **Headline** | No out-of-sample gain. MVSK has deeper drawdowns in 9 of 9 cells, significant for N = 20 in two designs |
+| **Headline** | No out-of-sample gain. MVSK has deeper drawdowns in 9 of 9 cells, significant for N = 20 in two designs. A v19 rerun with structured (single-factor) higher moments does not change this: [v19](v19_factor/README.md) |
 | **Validated by** | Solver gates (20 vs 40 starts, known-failure replay, pilot), a byte-identical rerun, and an external cross-check against quadprog and SciPy |
 | **Intended use** | Research evidence and a reusable test harness for higher-moment portfolio objectives. Not a production allocation model |
 | **Limits** | Survivorship bias, no delisting returns, test window not after the hypothesis lock. See [findings](#validation-findings) |
@@ -101,6 +101,10 @@ Source: [`results/report/tables/Table_2_primary_MVSK_vs_MV.csv`](results/report/
 
 Several studies report MVSK gains. Many are in-sample, use few assets, or use structured co-moment estimators. Positive results also get published far more often than null ones. This is a counterweight: a null result with the hypotheses fixed before the run, 100 random universes, multiple-testing control, and an information placebo (shuffled higher-moment estimates). As far as I know that placebo is rarely run, and it is what tests whether MVSK uses real information at all.
 
+## Follow-up: does a structured estimator rescue MVSK? (v19)
+
+**No.** v19 reran the full study with one change: skewness and kurtosis come from a single-factor model instead of sample moments. The specification was frozen before the run. With factor moments, MVSK had a higher mean return than MV in 0 of 9 cells, a higher Sharpe ratio in 0 of 9, and a deeper drawdown in 9 of 9. Significant after global Holm adjustment: none of the 27 primary tests is significant after global Holm adjustment. Against sample-moment MVSK on the same 24,000 episodes (exploratory): no difference between the factor and sample estimators survives Holm adjustment. Full write-up: [`v19_factor/README.md`](v19_factor/README.md).
+
 ## What was tested
 
 | | |
@@ -139,6 +143,7 @@ Scope: a research test of whether higher-moment portfolio objectives add value o
 | F8 | Data | Free data: survivorship bias, no delisting returns, and tickers used as identifiers | Medium | Open, accepted. It affects MVSK and MV alike; a CRSP rerun is future work | [`data/README.md`](data/README.md) |
 | F9 | Design | The test window does not post-date the hypothesis lock | Medium | Open, accepted: a historical robustness test, not prospective confirmation | [Data and limitations](#data-and-limitations) |
 | F10 | Tests | Unit tests cover only part of the engine (line coverage in the badge). The full pipeline is checked by the gates and the audit instead | Low | Open, accepted | [`tests/`](tests/run_tests.R), [`FINAL_AUDIT.txt`](results/audit/FINAL_AUDIT.txt) |
+| F11 | Estimator | Sample higher moments might be too noisy, and a structured estimator might rescue MVSK | Medium | Tested in v19 under a frozen spec: with single-factor moments MVSK still trails MV in all 9 cells on return and Sharpe, and no primary or factor-vs-sample test survives Holm | [`v19_factor/README.md`](v19_factor/README.md) |
 
 ## Repository layout
 
@@ -154,6 +159,7 @@ results/report/            Tables 1–9, figures, non-technical summary
 results/report_plus/       solver, rescue, stability and placebo diagnostics (tables under 1 MB)
 results/audit/             final audit, frozen model spec, code and input hashes, sessionInfo
 results/gates/             gate evidence and the original run logs
+v19_factor/                structured-estimator follow-up (frozen spec, code, results)
 ```
 
 ## Reproduce

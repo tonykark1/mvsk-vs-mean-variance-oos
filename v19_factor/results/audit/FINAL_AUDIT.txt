@@ -1,0 +1,27 @@
+MVSK V19 (FACTOR) FINAL AUDIT
+CRITICAL VERDICT: PASS
+SOLVER QUALITY: EXCELLENT
+
+[PASS] full run COMPLETE - COMPLETE FREE_DATA_APPROXIMATION_NOT_PAPER_GRADE
+[PASS] U=100 frozen - 100
+[PASS] B=5000 frozen - 5000
+[PASS] placebos=19 frozen - 19
+[PASS] production K is frozen at 20 - 20
+[PASS] deterministic rescue protocol frozen - returned_mix= 0.85 start_mix= 0.9,0.75,0.5
+[PASS] every solver fit used frozen production K - unique n_starts= 20
+[PASS] all three designs complete - 3y_3m, 5y_6m, 5y_12m
+[PASS] no fallback portfolios - fallbacks= 0
+[PASS] all selected non-EW solutions convergence 0 - bad selected= 0
+[PASS] every solver fit has at least 18 valid converged starts - primary min= 9 post-rescue min= 19 rescued starts= 1697 fits rescued= 1396
+[PASS] primary inference table exists - rows= 27
+[PASS] U-convergence reaches U=100 - max U= 100
+[PASS] REPORT_PLUS generated - solver episodes= 24000
+
+Frozen production K: 20
+All-K convergence rate: 99.996%
+Minimum primary converged starts: 9
+Minimum post-rescue converged starts: 19
+Total rescued start families: 1697
+Solver fits using rescue: 1396
+
+A PASS means the run obeyed the frozen corrected protocol and produced the required evidence pack. It is not a claim of global optimality or external validity.

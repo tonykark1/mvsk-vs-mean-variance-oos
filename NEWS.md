@@ -1,5 +1,13 @@
 # News
 
+## v0.2.0 (2026-12-16)
+
+Adds the v19 follow-up: does a structured higher-moment estimator rescue MVSK?
+
+- `v19_factor/`: frozen spec, code and results for a full rerun with one change. Skewness and kurtosis come from a single-factor model instead of sample moments. The result is still null: MVSK trails MV on return and Sharpe in all 9 cells, and none of the 27 primary tests survives Holm.
+- Exploratory paired comparison against v18 on the same 24,000 episodes (`05_compare_v19_v18.R`). No factor-vs-sample difference survives Holm.
+- Added `.gitattributes` (LF line endings) so the engine's sha256 stays stable on Windows checkouts.
+
 ## v0.1.0 (2026-12-15)
 
 The first public release of the v18 study.

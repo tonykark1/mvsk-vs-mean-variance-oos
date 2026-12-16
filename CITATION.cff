@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Karkantzelis
     given-names: Antonios
-version: 0.1.0
-date-released: 2026-12-15
+version: 0.2.0
+date-released: 2026-12-16
 license: MIT
 repository-code: "https://github.com/tonykark1/mvsk-vs-mean-variance-oos"
 keywords:
