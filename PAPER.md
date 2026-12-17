@@ -53,6 +53,8 @@ Investors care about crash risk and lottery-like payoffs, which mean and varianc
 - **Drawdown:** worse for MVSK in all 9 cells. Two cells (N = 20 at 3y/3m and 5y/6m) stay significant after global adjustment.
 - **Win rates:** per-episode win rates sit at or below 50% (Table 2, `beat_frequency`). The edge, where it exists, is not concentrated in a few episodes in MVSK's favour (`results/report_plus/tables/episode_edge_stability.csv`).
 
+**Secondary models** (`Table_3_secondary_ablations.csv`). Kurtosis-only (MVK) portfolios have deeper drawdowns than MV in all 9 cells, each with a 95% interval below zero (unadjusted). Skewness-only (MVS) portfolios have shallower drawdowns in all 9 cells but lower return and Sharpe in all 9. The drawdown cost of MVSK therefore comes from the kurtosis term. Equal weight has a higher mean return than MV in all 9 cells, none significant.
+
 **Placebos** (`Table_4_information_placebo.csv`, `results/report_plus/figures/08_placebo_advantage_distribution.png`). Real MVSK minus the mean placebo is negative for return (−0.88 pp), Sharpe (−0.065) and drawdown (−0.34 pp), and none is significant. The higher-moment information carries no detectable signal beyond what an arbitrary reassignment produces.
 
 **Allocation behaviour** (`Table_6`, `Table_7`). MVSK portfolios are more concentrated than MV portfolios. At N = 20 they have about 7.1–7.2 effective holdings against 7.8–8.1 for MV, and about 5 names at the 15% cap against about 3.5. At N = 100 the gap is wider: about 7.6 against 8.9–9.5. MVSK also trades more (5y/6m, N = 20: 0.44 against 0.39 of the portfolio per rebalance). More concentration with no return premium fits the deeper drawdowns.

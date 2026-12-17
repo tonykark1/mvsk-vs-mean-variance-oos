@@ -6,7 +6,7 @@
 [![release](https://img.shields.io/github/v/release/tonykark1/mvsk-vs-mean-variance-oos)](https://github.com/tonykark1/mvsk-vs-mean-variance-oos/releases)
 [![R 4.6](https://img.shields.io/badge/R-4.6-276DC3.svg)](results/audit/sessionInfo.txt)
 
-**[Quick start](#quick-start) · [Main result](#main-result) · [v19 follow-up](v19_factor/README.md) · [Validation findings](#validation-findings) · [Reproduce](#reproduce) · [Write-up](PAPER.md) · [Cite](#cite)**
+**[Quick start](#quick-start) · [Main result](#main-result) · [Which moment?](#which-moment-does-the-damage) · [v19 follow-up](v19_factor/README.md) · [Validation findings](#validation-findings) · [Reproduce](#reproduce) · [Write-up](PAPER.md) · [Cite](#cite)**
 
 | Model card | |
 |---|---|
@@ -101,6 +101,19 @@ The table shows MVSK − MV per holding episode, averaged over 100 universes. Re
 
 Source: [`results/report/tables/Table_2_primary_MVSK_vs_MV.csv`](results/report/tables/Table_2_primary_MVSK_vs_MV.csv), which also has the 95% bootstrap intervals, raw p-values, within-family Holm p-values and episode win rates. The write-up is in [`PAPER.md`](PAPER.md).
 
+## Which moment does the damage?
+
+The secondary models switch on one higher moment at a time against the same MV baseline. Counts are out of the 9 cells. "Interval below/above 0" means the 95% bootstrap interval excludes zero (unadjusted):
+
+| Model vs MV | Higher return | Higher Sharpe | Shallower drawdown | Drawdown interval below 0 | Drawdown interval above 0 |
+|---|---|---|---|---|---|
+| MVS (skewness only) | 0 / 9 | 0 / 9 | **9 / 9** | 0 | 2 |
+| MVK (kurtosis only) | 7 / 9 | 1 / 9 | 0 / 9 | **9** | 0 |
+| MVSK (both) | 4 / 9 | 1 / 9 | 0 / 9 | 7 | 0 |
+| Equal weight (1/N) | 9 / 9 | 8 / 9 | 1 / 9 | 2 | 0 |
+
+The drawdown damage comes from the **kurtosis** term. Kurtosis-only portfolios fall further than MV in every cell. Skewness alone slightly cushions drawdowns but gives up return. This fits the mechanism in [`PAPER.md`](PAPER.md): fourth-moment estimates rest on a few extreme days, so the optimiser turns noise into concentrated bets. Equal weight also has a higher mean return than MV in all 9 cells, though none of those differences is significant, which echoes the familiar finding that 1/N is hard to beat out of sample. Source: [`Table_3_secondary_ablations.csv`](results/report/tables/Table_3_secondary_ablations.csv) and Table 2.
+
 ## Why this result is worth having
 
 Several studies report MVSK gains. Many are in-sample, use few assets, or use structured co-moment estimators. Positive results also get published far more often than null ones. This is a counterweight: a null result with the hypotheses fixed before the run, 100 random universes, multiple-testing control, and an information placebo (shuffled higher-moment estimates). As far as I know that placebo is rarely run, and it is what tests whether MVSK uses real information at all.
@@ -108,6 +121,19 @@ Several studies report MVSK gains. Many are in-sample, use few assets, or use st
 ## Follow-up: does a structured estimator rescue MVSK? (v19)
 
 **No.** v19 reran the full study with one change: skewness and kurtosis come from a single-factor model instead of sample moments. The specification was frozen before the run. With factor moments, MVSK had a higher mean return than MV in 0 of 9 cells, a higher Sharpe ratio in 0 of 9, and a deeper drawdown in 9 of 9. None of the 27 primary tests is significant after global Holm adjustment. Compared with sample-moment MVSK on the same 24,000 episodes (exploratory), no difference survives Holm adjustment either: the factor estimator gives slightly shallower drawdowns but slightly lower returns. Full write-up: [`v19_factor/README.md`](v19_factor/README.md).
+
+## Where this started: the claim being tested
+
+In March 2025 I posted a backtest in which MVSK clearly beat MV. This repository rebuilds that test so it can no longer fool me:
+
+| | 2025 backtest | This study |
+|---|---|---|
+| Stocks | 30 names chosen in 2024, including NVDA and TSLA, which drove most of the return | 100 random universes from point-in-time S&P 500 membership, N = 20, 50, 100 |
+| Risk-aversion setting | the best of 1,000 values, chosen after seeing the results | ξ = 2, fixed before the run (choosing it afterwards is textbook backtest overfitting) |
+| Out-of-sample evidence | one 5-year path, about 60 monthly returns | 3 designs, 24,000 holding episodes per model |
+| Inference | one CAPM regression; 1,000 near-identical portfolios treated as independent data | paired hierarchical bootstrap, Holm correction, 19 placebos |
+| Costs | none | 10 bp per dollar traded |
+| Result | "MVSK beats MV" | no gain; deeper drawdowns in 9 of 9 cells |
 
 ## What was tested
 
