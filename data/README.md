@@ -14,9 +14,9 @@
 
 | File | Size | Why it is missing |
 |---|---|---|
-| `returns.csv` | 100 MB | daily returns built from Yahoo Finance adjusted prices; Yahoo's terms do not allow redistribution |
+| `returns.csv` | 100 MB | daily returns built from Yahoo Finance adjusted prices. Yahoo's terms do not allow redistribution |
 | `security_master.csv` | 3.6 MB | contains Yahoo prices and dollar volume (ADV60) at each cutoff |
-| `calendar.csv` | 0.1 MB | trading calendar with a daily risk-free rate; left out until its source licence is confirmed |
+| `calendar.csv` | 0.1 MB | trading calendar with a daily risk-free rate, left out until its source licence is confirmed |
 
 ## Getting the inputs
 
@@ -27,7 +27,7 @@
 
 These come from `EXACT_PIT_README.txt`:
 
-- a ticker is not a permanent security identifier;
-- Yahoo is incomplete for dead or delisted securities, and true delisting returns are unavailable;
-- historical sectors are incomplete;
+- a ticker is not a permanent security identifier
+- Yahoo is incomplete for dead or delisted securities, and true delisting returns are unavailable
+- historical sectors are incomplete
 - ADV60 is a liquidity/size proxy, not historical market capitalisation.

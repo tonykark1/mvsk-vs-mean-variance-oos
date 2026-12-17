@@ -11,9 +11,9 @@ I test whether adding skewness and kurtosis to a long-only portfolio objective (
 Investors care about crash risk and lottery-like payoffs, which mean and variance do not capture. Adding skewness (preferred positive) and kurtosis (preferred low) to the objective is the textbook fix. But third and fourth moments are much harder to estimate than means and covariances. The question is practical: **after estimation error and costs, does MVSK do better than MV out of sample?**
 
 **Why a careful null result is useful.** Several studies report gains from higher-moment portfolios. Many of those results are in-sample, use few assets, or rely on structured (factor-based) co-moment estimators rather than sample moments. Positive results are also published far more often than null ones, so the visible literature probably overstates the benefit. This study is meant as a counterweight:
-- hypotheses, parameters and the risk-aversion setting were fixed before the run (locked internally; not filed in a public registry);
-- 100 random universes, not one hand-picked set;
-- multiple-testing control across all cells;
+- hypotheses, parameters and the risk-aversion setting were fixed before the run (locked internally, not filed in a public registry)
+- 100 random universes, not one hand-picked set
+- multiple-testing control across all cells
 - an information placebo that shuffles the higher-moment estimates across stocks. As far as I know this check is uncommon in this literature, and it is what separates "MVSK uses real information" from "MVSK just builds a different portfolio".
 
 *(Citations for the literature claims are being verified before they are added.)*
@@ -34,7 +34,7 @@ Investors care about crash risk and lottery-like payoffs, which mean and varianc
 
 ## 3. Results
 
-**Primary comparison** (`results/report/tables/Table_2_primary_MVSK_vs_MV.csv`; figure `results/report/figures/01_primary_forest.png`).
+**Primary comparison** (`results/report/tables/Table_2_primary_MVSK_vs_MV.csv`, figure `results/report/figures/01_primary_forest.png`).
 
 | Design | N | Return (pp) | Sharpe | Drawdown (pp) | Drawdown p_global |
 |---|---|---|---|---|---|
@@ -70,9 +70,9 @@ MVSK with up to 100 assets is a non-convex problem, solved here with SOLNP. If t
 3. **20-vs-40 saturation gate.** On 27 fresh episodes not used by either earlier gate, the 20 production starts are an exact prefix of a 40-start reference. The 40-start search never beat the 20-start search by more than the 10⁻⁵ materiality threshold (largest gap 1.2 × 10⁻⁷). The best basin was found within the first 4 starts in every episode, and the median is 18 of 20 starts rediscovering it. MV solved by SOLNP matched the exact convex QP to 3.3 × 10⁻⁷.
 4. **Validity rule.** Only finite, feasible, converged solutions may compete, and at least 18 of 20 starts must be valid for every fit. A non-converged solution is never used as a fallback.
 5. **The stop, and the fix.** The first full run passed every gate and then stopped itself at a fit with 17/20 valid starts (3y/3m, period 1, N = 100). Relaxing the rule to 17/20 after seeing the failure would have weakened a predeclared standard. Instead, a failed start family is re-polished deterministically, in a fixed order:
-   - the returned iterate, projected onto the constraints, mixed 85/15 with equal weight;
-   - the original start mixed 90/10 with equal weight;
-   - the original start mixed 75/25 with equal weight;
+   - the returned iterate, projected onto the constraints, mixed 85/15 with equal weight
+   - the original start mixed 90/10 with equal weight
+   - the original start mixed 75/25 with equal weight
    - the original start mixed 50/50 with equal weight.
 
    The objective, constraints and tolerance are unchanged. Before the new full run was allowed, a **known-failure replay gate** had to reproduce the 17/20 case (found at universe 50), rescue it to 20/20, and show that 40 starts did no better (gap 8.2 × 10⁻⁹).

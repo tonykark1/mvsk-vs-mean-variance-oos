@@ -42,11 +42,11 @@ Frozen full specification:
 
 In addition to the prior extended report:
 
-- deterministic-rescue usage by design/N/model;
-- global rescue summary;
-- primary-vs-post-rescue validity counts;
-- rescue-use histogram for primary MVSK;
-- exact known-failure replay evidence copied into the report tables;
+- deterministic-rescue usage by design/N/model
+- global rescue summary
+- primary-vs-post-rescue validity counts
+- rescue-use histogram for primary MVSK
+- exact known-failure replay evidence copied into the report tables
 - all existing solver-basin, U-convergence, turnover/cost, concentration, placebo, v17-v18 correction and mechanism outputs.
 
 ## 6. Final audit
@@ -55,11 +55,11 @@ Directory: `mvsk_v18_FINAL_RESCUE/FINAL_AUDIT`
 
 The final audit verifies:
 
-- run completion;
-- U=100, B=5000, 19 placebos;
-- K=20;
-- deterministic rescue fields frozen;
-- no fallback portfolios;
-- selected solutions always convergence==0;
-- every solver fit retains >=18/20 valid starts after rescue;
+- run completion
+- U=100, B=5000, 19 placebos
+- K=20
+- deterministic rescue fields frozen
+- no fallback portfolios
+- selected solutions always convergence==0
+- every solver fit retains >=18/20 valid starts after rescue
 - primary-vs-final convergence and total rescue usage are disclosed.

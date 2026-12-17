@@ -131,9 +131,9 @@ In March 2025 I posted a backtest in which MVSK clearly beat MV. This repository
 | Stocks | 30 names chosen in 2024, including NVDA and TSLA, which drove most of the return | 100 random universes from point-in-time S&P 500 membership, N = 20, 50, 100 |
 | Risk-aversion setting | the best of 1,000 values, chosen after seeing the results | ξ = 2, fixed before the run (choosing it afterwards is textbook backtest overfitting) |
 | Out-of-sample evidence | one 5-year path, about 60 monthly returns | 3 designs, 24,000 holding episodes per model |
-| Inference | one CAPM regression; 1,000 near-identical portfolios treated as independent data | paired hierarchical bootstrap, Holm correction, 19 placebos |
+| Inference | one CAPM regression, with 1,000 near-identical portfolios treated as independent data | paired hierarchical bootstrap, Holm correction, 19 placebos |
 | Costs | none | 10 bp per dollar traded |
-| Result | "MVSK beats MV" | no gain; deeper drawdowns in 9 of 9 cells |
+| Result | "MVSK beats MV" | no gain, and deeper drawdowns in 9 of 9 cells |
 
 ## What was tested
 
@@ -167,10 +167,10 @@ Scope: a research test of whether higher-moment portfolio objectives add value o
 | F2 | Optimiser | A non-convex problem has no guarantee of a global optimum | Medium | Mitigated: the 20-vs-40-start saturation gate on 27 fresh episodes found a max gap of 1.2 × 10⁻⁷ against a 10⁻⁵ threshold. SciPy SLSQP from 200 starts finds no material improvement either | [`solver_gate_20v40/`](results/gates/solver_gate_20v40/SOLVER_GATE_STATUS.txt), [cross-check](#external-cross-check) |
 | F3 | Optimiser | The first full v18 run stopped on one fit with 17 of 20 valid starts | Medium | Fixed without relaxing the rule: deterministic rescue, then replay of the exact failure, which reached 20/20 and was confirmed against K = 40 | [`known_failure_replay/`](results/gates/known_failure_replay/KNOWN_FAILURE_REPLAY_STATUS.txt) |
 | F4 | Benchmark | MV solved by SOLNP could differ from the true MV optimum | Low | Fixed: checked against an exact convex QP, max gap 3.3 × 10⁻⁷, and again with `quadprog` in the cross-check (7.4 × 10⁻⁹) | [`solver_gate_20v40/`](results/gates/solver_gate_20v40/SOLVER_GATE_STATUS.txt), [cross-check](#external-cross-check) |
-| F5 | Reporting | The report stage crashed after the optimiser had finished | Low | Fixed: patched `03_report_plus.R`; optimiser outputs unaffected | [`PATCH_NOTES.md`](docs/PATCH_NOTES.md) |
+| F5 | Reporting | The report stage crashed after the optimiser had finished | Low | Fixed: patched `03_report_plus.R`. Optimiser outputs unaffected | [`PATCH_NOTES.md`](docs/PATCH_NOTES.md) |
 | F6 | Pipeline | `RUN_ALL.R` would not resume after a crash, because `FAILED/INCOMPLETE` matched `COMPLETE` | Low | Fixed (2026-12-15) | [`PATCH_NOTES.md`](docs/PATCH_NOTES.md) |
 | F7 | Reproducibility | Could the published numbers be produced again? | — | Verified: a clean rerun matched 24,194 of 24,272 files byte for byte, including every table | [Reproduce](#reproduce) |
-| F8 | Data | Free data: survivorship bias, no delisting returns, and tickers used as identifiers | Medium | Open, accepted. It affects MVSK and MV alike; a CRSP rerun is future work | [`data/README.md`](data/README.md) |
+| F8 | Data | Free data: survivorship bias, no delisting returns, and tickers used as identifiers | Medium | Open, accepted. It affects MVSK and MV alike. A CRSP rerun is future work | [`data/README.md`](data/README.md) |
 | F9 | Design | The test window does not post-date the hypothesis lock | Medium | Open, accepted: a historical robustness test, not prospective confirmation | [Data and limitations](#data-and-limitations) |
 | F10 | Tests | Unit tests cover only part of the engine (line coverage in the badge). The full pipeline is checked by the gates and the audit instead | Low | Open, accepted | [`tests/`](tests/run_tests.R), [`FINAL_AUDIT.txt`](results/audit/FINAL_AUDIT.txt) |
 | F11 | Estimator | Sample higher moments might be too noisy, and a structured estimator might rescue MVSK | Medium | Tested in v19 under a frozen spec: with single-factor moments MVSK still trails MV in all 9 cells on return and Sharpe, and no primary or factor-vs-sample test survives Holm | [`v19_factor/README.md`](v19_factor/README.md) |
@@ -181,8 +181,8 @@ Scope: a research test of whether higher-moment portfolio objectives add value o
 RUN_ALL.R, RUN_ALL.bat     one-command pipeline: self-test → gates → pilot → full run → reports → audit
 scripts/                   experiment engine (mvsk_full_universe_experiment_v18_STRICT_SOLVER.R) and gate/report/audit stages
 docs/                      frozen protocol, gate rationale, patch notes, output catalogue, protocol history, social preview card
-examples/                  quick_start.R (one MVSK and one MV fit, seconds); cross_check.R + cross_check_scipy.py (quadprog / SciPy)
-tests/                     testthat tests of the engine; run_tests.R --coverage writes the coverage badge
+examples/                  quick_start.R (one MVSK and one MV fit, seconds), cross_check.R + cross_check_scipy.py (quadprog / SciPy)
+tests/                     testthat tests of the engine, run_tests.R --coverage writes the coverage badge
 validation_reference/      episodes used by earlier solver gates (kept out of the fresh 20-vs-40 gate)
 data/                      membership files, provenance, input hashes (no price data, see data/README.md)
 results/report/            Tables 1–9, figures, non-technical summary
@@ -207,7 +207,7 @@ All outputs are written under `MVSK_PROJECT_DIR`. The full run takes about 2–3
 
 - **Integrity:** the engine's SHA-256 (`9db6de0e…`) and the input hashes are recorded in [`results/audit/file_hashes.csv`](results/audit/file_hashes.csv) and [`data/INPUT_HASHES.csv`](data/INPUT_HASHES.csv). `RUN_ALL.R` refuses to mix checkpoints from a different code or protocol version.
 - **Seeds:** bootstrap seeds include the output folder name, so keep the full run's folder named `mvsk_v18_FINAL_RESCUE` to reproduce the p-values exactly.
-- **Reproduction check:** a clean, unattended rerun of `RUN_ALL.R` into a new folder (2026-11-29 to 2026-12-03) reproduced the published run. 24,194 of 24,272 files are byte-identical, including every report table (Tables 1–9), `all_designs_multiplicity.csv`, the final audit and all 174 result CSVs. The 78 that differ hold run timestamps or folder paths: progress logs, status files, checkpoint state, `model_freeze.R`, `sessionInfo.txt`, file manifests, and figure files that embed creation dates. All gates passed again; the known-failure replay outputs are identical.
+- **Reproduction check:** a clean, unattended rerun of `RUN_ALL.R` into a new folder (2026-11-29 to 2026-12-03) reproduced the published run. 24,194 of 24,272 files are byte-identical, including every report table (Tables 1–9), `all_designs_multiplicity.csv`, the final audit and all 174 result CSVs. The 78 that differ hold run timestamps or folder paths: progress logs, status files, checkpoint state, `model_freeze.R`, `sessionInfo.txt`, file manifests, and figure files that embed creation dates. All gates passed again, and the known-failure replay outputs are identical.
 - **Where each result comes from:**
 
   | Output | Produced by | Location |

@@ -16,5 +16,5 @@ The first public release of the v18 study.
 - Numerical protocol: K = 20 strictly interior starts, at least 18/20 valid, deterministic rescue, a 20-vs-40 saturation gate, a known-failure replay gate and an end-to-end pilot gate.
 - Reproduction: a clean unattended rerun matched 24,194 of 24,272 output files byte for byte, including every report table.
 - Added `examples/quick_start.R` (one MVSK and one MV fit on simulated data) and `tests/` (testthat tests of the engine, with line coverage).
-- Added a model card, an external cross-check (MV vs `quadprog` exact QP: gap 7.4 × 10⁻⁹; MVSK vs SciPy SLSQP with 200 starts: gap 1.8 × 10⁻⁷) and a timing table.
+- Added a model card, an external cross-check (MV vs `quadprog` exact QP: gap 7.4 × 10⁻⁹, and MVSK vs SciPy SLSQP with 200 starts: gap 1.8 × 10⁻⁷) and a timing table.
 - Fixed: `RUN_ALL.R` would not resume after a crash because `FAILED/INCOMPLETE` matched `COMPLETE` (see `docs/PATCH_NOTES.md`).

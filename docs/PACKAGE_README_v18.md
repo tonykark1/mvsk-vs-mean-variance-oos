@@ -6,9 +6,9 @@ The fix does **not** lower the `18/20` acceptance rule.
 
 Instead, each of the 20 deterministic interior start families keeps its identity. If a primary SOLNP attempt fails to produce a finite, feasible `convergence == 0` solution, that same start family is deterministically polished from interior restart points:
 
-1. the finite returned SOLNP iterate, projected and mixed 85% with 15% equal weight;
-2. the original start mixed 90% / 10% with equal weight;
-3. the original start mixed 75% / 25% with equal weight;
+1. the finite returned SOLNP iterate, projected and mixed 85% with 15% equal weight
+2. the original start mixed 90% / 10% with equal weight
+3. the original start mixed 75% / 25% with equal weight
 4. the original start mixed 50% / 50% with equal weight.
 
 The first valid rescue replaces only that failed start family. There are still **20 production start families**, no non-converged solution may compete, and every production fit must still finish with **at least 18/20 valid solutions**.
@@ -69,11 +69,11 @@ The solver audit now records both **primary** and **post-rescue** numerical heal
 
 The compact per-fit solver summaries additionally report:
 
-- primary valid starts;
-- final valid starts;
-- failed primary starts;
-- failed final starts;
-- rescued start families;
+- primary valid starts
+- final valid starts
+- failed primary starts
+- failed final starts
+- rescued start families
 - start families for which rescue was attempted.
 
 `REPORT_PLUS` adds deterministic-rescue usage tables/figures and copies the known-failure replay evidence.

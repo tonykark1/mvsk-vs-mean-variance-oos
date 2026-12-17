@@ -80,7 +80,7 @@ This is the direct question: on the **same** episodes, does MVSK with factor mom
 
 No difference between the factor and sample estimators survives Holm adjustment. Episode correlations stay low across all designs (0.14–0.42). The low episode correlations show that the two estimators lead to genuinely different portfolios.
 
-Read as exploratory: the factor estimator trades a little return (point estimates −0.7 to −1.9 pp, never significant) for slightly shallower drawdowns (+0.08 to +0.75 pp; three cells have intervals above zero, but none survives Holm). That fits a more stable, more MV-like portfolio, not a better higher-moment signal.
+Read as exploratory: the factor estimator trades a little return (point estimates −0.7 to −1.9 pp, never significant) for slightly shallower drawdowns (+0.08 to +0.75 pp. Three cells have intervals above zero, but none survives Holm). That fits a more stable, more MV-like portfolio, not a better higher-moment signal.
 
 ## Numerical protocol
 
@@ -101,7 +101,7 @@ The known-failure replay gate was dropped, because it replays a failure specific
 
 ## Reference
 
-The estimator follows the single-factor structured co-moment approach of Martellini, L. & Ziemann, V. (2010), "Improved Estimates of Higher-Order Comoments and Implications for Portfolio Selection", *Review of Financial Studies* 23(4), [doi:10.1093/rfs/hhp099](https://doi.org/10.1093/rfs/hhp099). The frozen spec marks this citation "to be verified"; it was checked against Crossref on 2026-12-16. The spec itself is left unedited.
+The estimator follows the single-factor structured co-moment approach of Martellini, L. & Ziemann, V. (2010), "Improved Estimates of Higher-Order Comoments and Implications for Portfolio Selection", *Review of Financial Studies* 23(4), [doi:10.1093/rfs/hhp099](https://doi.org/10.1093/rfs/hhp099). The frozen spec marks this citation "to be verified". It was checked against Crossref on 2026-12-16. The spec itself is left unedited.
 
 ## Reproduce
 

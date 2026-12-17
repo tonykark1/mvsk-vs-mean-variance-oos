@@ -20,7 +20,7 @@ A multistart procedure does not require every attempted nonlinear solve to conve
 
 The earlier 19/20 holdout result showed that requiring 100% convergence can turn one isolated solver failure into an automatic rejection even when the multistart search remains numerically rich. The final rule therefore requires at least 90% valid starts:
 
-- production: >=18/20;
+- production: >=18/20
 - reference: >=36/40.
 
 Every failure is still logged. Nonconverged solutions are never eligible to win.
