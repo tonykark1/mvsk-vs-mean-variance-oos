@@ -3,6 +3,10 @@
 [![tests](https://github.com/tonykark1/mvsk-vs-mean-variance-oos/actions/workflows/tests.yaml/badge.svg)](https://github.com/tonykark1/mvsk-vs-mean-variance-oos/actions/workflows/tests.yaml)
 [![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tonykark1/mvsk-vs-mean-variance-oos/main/tests/coverage-badge.json)](tests/run_tests.R)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![release](https://img.shields.io/github/v/release/tonykark1/mvsk-vs-mean-variance-oos)](https://github.com/tonykark1/mvsk-vs-mean-variance-oos/releases)
+[![R 4.6](https://img.shields.io/badge/R-4.6-276DC3.svg)](results/audit/sessionInfo.txt)
+
+**[Quick start](#quick-start) · [Main result](#main-result) · [v19 follow-up](v19_factor/README.md) · [Validation findings](#validation-findings) · [Reproduce](#reproduce) · [Write-up](PAPER.md) · [Cite](#cite)**
 
 | Model card | |
 |---|---|
@@ -103,7 +107,7 @@ Several studies report MVSK gains. Many are in-sample, use few assets, or use st
 
 ## Follow-up: does a structured estimator rescue MVSK? (v19)
 
-**No.** v19 reran the full study with one change: skewness and kurtosis come from a single-factor model instead of sample moments. The specification was frozen before the run. With factor moments, MVSK had a higher mean return than MV in 0 of 9 cells, a higher Sharpe ratio in 0 of 9, and a deeper drawdown in 9 of 9. Significant after global Holm adjustment: none of the 27 primary tests is significant after global Holm adjustment. Against sample-moment MVSK on the same 24,000 episodes (exploratory): no difference between the factor and sample estimators survives Holm adjustment. Full write-up: [`v19_factor/README.md`](v19_factor/README.md).
+**No.** v19 reran the full study with one change: skewness and kurtosis come from a single-factor model instead of sample moments. The specification was frozen before the run. With factor moments, MVSK had a higher mean return than MV in 0 of 9 cells, a higher Sharpe ratio in 0 of 9, and a deeper drawdown in 9 of 9. None of the 27 primary tests is significant after global Holm adjustment. Compared with sample-moment MVSK on the same 24,000 episodes (exploratory), no difference survives Holm adjustment either: the factor estimator gives slightly shallower drawdowns but slightly lower returns. Full write-up: [`v19_factor/README.md`](v19_factor/README.md).
 
 ## What was tested
 
@@ -150,7 +154,7 @@ Scope: a research test of whether higher-moment portfolio objectives add value o
 ```
 RUN_ALL.R, RUN_ALL.bat     one-command pipeline: self-test → gates → pilot → full run → reports → audit
 scripts/                   experiment engine (mvsk_full_universe_experiment_v18_STRICT_SOLVER.R) and gate/report/audit stages
-docs/                      frozen protocol, gate rationale, patch notes, output catalogue, protocol history
+docs/                      frozen protocol, gate rationale, patch notes, output catalogue, protocol history, social preview card
 examples/                  quick_start.R (one MVSK and one MV fit, seconds); cross_check.R + cross_check_scipy.py (quadprog / SciPy)
 tests/                     testthat tests of the engine; run_tests.R --coverage writes the coverage badge
 validation_reference/      episodes used by earlier solver gates (kept out of the fresh 20-vs-40 gate)
@@ -178,6 +182,19 @@ All outputs are written under `MVSK_PROJECT_DIR`. The full run takes about 2–3
 - **Integrity:** the engine's SHA-256 (`9db6de0e…`) and the input hashes are recorded in [`results/audit/file_hashes.csv`](results/audit/file_hashes.csv) and [`data/INPUT_HASHES.csv`](data/INPUT_HASHES.csv). `RUN_ALL.R` refuses to mix checkpoints from a different code or protocol version.
 - **Seeds:** bootstrap seeds include the output folder name, so keep the full run's folder named `mvsk_v18_FINAL_RESCUE` to reproduce the p-values exactly.
 - **Reproduction check:** a clean, unattended rerun of `RUN_ALL.R` into a new folder (2026-11-29 to 2026-12-03) reproduced the published run. 24,194 of 24,272 files are byte-identical, including every report table (Tables 1–9), `all_designs_multiplicity.csv`, the final audit and all 174 result CSVs. The 78 that differ hold run timestamps or folder paths: progress logs, status files, checkpoint state, `model_freeze.R`, `sessionInfo.txt`, file manifests, and figure files that embed creation dates. All gates passed again; the known-failure replay outputs are identical.
+- **Where each result comes from:**
+
+  | Output | Produced by | Location |
+  |---|---|---|
+  | Tables 1–9, figures 01–14, non-technical summary | engine report stage (`scripts/mvsk_full_universe_experiment_v18_STRICT_SOLVER.R`) | [`results/report/`](results/report/) |
+  | Solver, rescue, stability and placebo diagnostics | `scripts/03_report_plus.R` | [`results/report_plus/`](results/report_plus/) |
+  | 20-vs-40 gate, MV-vs-QP check | `scripts/01_solver_gate.R` | [`results/gates/solver_gate_20v40/`](results/gates/solver_gate_20v40/) |
+  | Known-failure replay, pilot | `scripts/02_known_failure_replay_gate.R`, `scripts/02_pilot_gate.R` | [`results/gates/`](results/gates/) |
+  | Final audit, hashes, sessionInfo | `scripts/04_final_audit.R` | [`results/audit/`](results/audit/) |
+  | External cross-check | `examples/cross_check.R`, `examples/cross_check_scipy.py` | [`results/cross_check/`](results/cross_check/) |
+  | v19 results and factor-vs-sample comparison | `v19_factor/RUN_ALL_v19.R`, `v19_factor/scripts/05_compare_v19_v18.R` | [`v19_factor/results/`](v19_factor/results/) |
+
+  The full file-by-file list is in [`docs/OUTPUT_CATALOG.md`](docs/OUTPUT_CATALOG.md).
 - **Report patch:** `scripts/03_report_plus.R` differs from the hash in `PACKAGE_MANIFEST.csv`. The original report stage crashed after the optimiser finished, and this patched version produced the published `REPORT_PLUS`. The optimiser outputs are unaffected (see `docs/PATCH_NOTES.md`).
 
 ## Data and limitations
@@ -185,6 +202,20 @@ All outputs are written under `MVSK_PROJECT_DIR`. The full run takes about 2–3
 This is a **free-data approximation, not a CRSP-grade study** (status label `FREE_DATA_APPROXIMATION_NOT_PAPER_GRADE`). Membership comes from Wikipedia's S&P 500 change history replayed at exact effective dates. Prices come from Yahoo Finance adjusted closes. The data has no delisting returns, tickers stand in for permanent identifiers, ADV is used as a size proxy, and Yahoo is missing some dead tickers, so survivorship bias remains. Those biases affect MVSK and MV alike, so they are unlikely to reverse a comparison between the two. A CRSP version would firm up the result, but it is listed as future work.
 
 The hypotheses were locked on 2026-09-10/11, but the test window does not post-date the lock. This is therefore a historical robustness test, not prospective confirmation. The mechanism regressions are exploratory.
+
+## Cite
+
+GitHub's "Cite this repository" button uses [`CITATION.cff`](CITATION.cff). In BibTeX:
+
+```bibtex
+@software{karkantzelis_mvsk_2026,
+  author  = {Karkantzelis, Antonios},
+  title   = {Does skewness and kurtosis help? {MVSK} vs mean-variance, out of sample},
+  year    = {2026},
+  version = {0.2.0},
+  url     = {https://github.com/tonykark1/mvsk-vs-mean-variance-oos}
+}
+```
 
 ## Licence
 

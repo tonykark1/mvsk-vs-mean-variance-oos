@@ -28,7 +28,7 @@ MVSK − MV per holding episode, averaged over 100 universes. Return and Sharpe 
 | 5y train / 12m hold | 50 | -1.21 pp | 1.00 | -0.119 | 1.00 | -0.17 pp | 1.00 | -0.62 pp |
 | 5y train / 12m hold | 100 | -1.58 pp | 1.00 | -0.149 | 1.00 | -0.50 pp | 1.00 | -0.85 pp |
 
-MVSK had a higher mean return in **0 of 9** cells, a higher Sharpe ratio in **0 of 9**, and a deeper drawdown in **9 of 9**. Significant after global Holm adjustment: none of the 27 primary tests is significant after global Holm adjustment.
+MVSK had a higher mean return in **0 of 9** cells, a higher Sharpe ratio in **0 of 9**, and a deeper drawdown in **9 of 9**. None of the 27 primary tests is significant after global Holm adjustment.
 
 Source: [`results/report/tables/Table_2_primary_MVSK_vs_MV.csv`](results/report/tables/Table_2_primary_MVSK_vs_MV.csv).
 
@@ -78,7 +78,7 @@ This is the direct question: on the **same** episodes, does MVSK with factor mom
 | 5y train / 12m hold | 100 | Sharpe | -0.072 | [-0.199, +0.043] | 1.00 | 0.37 |
 | 5y train / 12m hold | 100 | Drawdown | +0.35 pp | [-0.39 pp, +1.13 pp] | 1.00 | 0.42 |
 
-Significant after Holm: no difference between the factor and sample estimators survives Holm adjustment. Episode correlations stay low across all designs (0.14–0.42). The low episode correlations show that the two estimators lead to genuinely different portfolios.
+No difference between the factor and sample estimators survives Holm adjustment. Episode correlations stay low across all designs (0.14–0.42). The low episode correlations show that the two estimators lead to genuinely different portfolios.
 
 Read as exploratory: the factor estimator trades a little return (point estimates −0.7 to −1.9 pp, never significant) for slightly shallower drawdowns (+0.08 to +0.75 pp; three cells have intervals above zero, but none survives Holm). That fits a more stable, more MV-like portfolio, not a better higher-moment signal.
 
