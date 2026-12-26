@@ -13,4 +13,11 @@ if ("--coverage" %in% commandArgs(trailingOnly = TRUE)) {
 } else {
   source(engine)
   testthat::test_file(tests, reporter = "summary", stop_on_failure = TRUE)
+  # Reference moments from the original quick start (f5bdad0), with roundoff tolerance.
+  local({
+    source("examples/skewed_fixture.R", local = TRUE)
+    stopifnot(identical(dim(X), c(750L, 20L)), identical(cfg$multistart, 20L),
+              abs(sum(X) - 3.44881696580663) < 1e-12,
+              abs(sum(X^2) - 2.50828375657363) < 1e-12)
+  })
 }

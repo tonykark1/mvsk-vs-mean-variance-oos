@@ -4,11 +4,7 @@
 # The estimates and the engine's MVSK solution are exported for an independent
 # SciPy re-optimisation (part 2).
 source("scripts/mvsk_full_universe_experiment_v18_STRICT_SOLVER.R")
-cfg <- frozen_config(); cfg$multistart <- 20L
-set.seed(42); n <- 20; T <- 750
-X <- matrix(rnorm(T * n, 3e-4, 0.012), T, n) + 0.02 * (rexp(T * n) - 1) * (runif(T * n) < 0.05)
-colnames(X) <- sprintf("S%02d", 1:n)
-est <- make_empirical_estimator(X, cfg)
+source("examples/skewed_fixture.R", local = TRUE)
 t_mv   <- system.time(mv   <- optimize_with_estimator(est, xi = 0, cfg))[["elapsed"]]
 t_mvsk <- system.time(mvsk <- optimize_with_estimator(est, xi = 2, cfg))[["elapsed"]]
 

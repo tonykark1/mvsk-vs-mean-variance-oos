@@ -1,4 +1,4 @@
-# Does skewness and kurtosis help? MVSK vs mean–variance, out of sample
+# Do skewness and kurtosis help? MVSK vs mean–variance, out of sample
 
 [![tests](https://github.com/tonykark1/mvsk-vs-mean-variance-oos/actions/workflows/tests.yaml/badge.svg)](https://github.com/tonykark1/mvsk-vs-mean-variance-oos/actions/workflows/tests.yaml)
 [![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tonykark1/mvsk-vs-mean-variance-oos/main/tests/coverage-badge.json)](tests/run_tests.R)
@@ -15,7 +15,7 @@
 | **Data** | S&P 500 point-in-time membership (Wikipedia change log) and Yahoo adjusted prices, 2015-01 to 2026-09. Free data, not CRSP |
 | **Evaluation** | 100 random universes × N ∈ {20, 50, 100} × 3 train/hold designs. Paired hierarchical bootstrap (B = 5,000), Holm correction over 27 primary tests, 19 information placebos |
 | **Headline** | No out-of-sample gain. MVSK has deeper drawdowns in 9 of 9 cells, significant for N = 20 in two designs. A v19 rerun with structured (single-factor) higher moments does not change this: [v19](v19_factor/README.md) |
-| **Validated by** | Solver gates (20 vs 40 starts, known-failure replay, pilot), a byte-identical rerun, and an external cross-check against quadprog and SciPy |
+| **Validated by** | Solver gates (20 vs 40 starts, known-failure replay, pilot), a rerun with byte-identical report tables, and an external cross-check against quadprog and SciPy |
 | **Intended use** | Research evidence and a reusable test harness for higher-moment portfolio objectives. Not a production allocation model |
 | **Limits** | Survivorship bias, no delisting returns, test window not after the hypothesis lock. See [findings](#validation-findings) |
 
@@ -25,25 +25,26 @@ The experiment is built to make that negative result believable: 100 persistent 
 
 ![Primary MVSK − MV estimates with bootstrap intervals](results/report/figures/01_primary_forest.png)
 
+## Research history
+
+1. **[v17 solver audit](https://github.com/tonykark1/mvsk/tree/bd0646fdc7938c342f4a460fb29e1eddde55a9b0)** identified a numerical failure. Only one of eight starts converged in each of the [20 audited episodes](validation_reference/v17_quick_validation_episodes.csv). The audit explains the redesign. Its strategy returns are excluded from the comparison.
+2. **[v18 main experiment](#main-result)** uses deterministic interior starts. The [failure replay](results/gates/known_failure_replay/KNOWN_FAILURE_REPLAY_STATUS.txt) tests the recovery procedure against the original acceptance threshold.
+3. **[v19 sensitivity study](v19_factor/README.md)** changes the higher-moment estimator. Each version retains its own frozen implementation and replay instructions.
+
 ## Quick start
 
-One MVSK fit and one MV fit, using the frozen solver protocol (K = 20 strictly interior starts) on simulated skewed returns. It needs no price data and runs in a few seconds:
+From the repository root, run the engine tests and a simulated portfolio fit with 20 starts. These checks require Rsolnp, corpcor, digest, ggplot2, scales and testthat. The [full study](#reproduce) also requires external price data and checkpoints.
 
-```r
-# Rscript examples/quick_start.R   (from the repo root; needs Rsolnp, corpcor, digest, ggplot2, scales)
-source("scripts/mvsk_full_universe_experiment_v18_STRICT_SOLVER.R")  # defines functions only
-cfg <- frozen_config(); cfg$multistart <- 20L                # production uses K = 20 starts
-set.seed(42)
-n <- 20; T <- 750                                        # 20 stocks, ~3y of daily returns
-X <- matrix(rnorm(T * n, 3e-4, 0.012), T, n) + 0.02 * (rexp(T * n) - 1) * (runif(T * n) < 0.05)
-colnames(X) <- sprintf("S%02d", 1:n)
-est <- make_empirical_estimator(X, cfg)                   # shrunk mean, covariance, co-moments
-fits <- list(MVSK = optimize_with_estimator(est, xi = 2, cfg),        # 20 interior starts
-             MV   = optimize_with_estimator(est, xi = 0, cfg))
-print(t(sapply(fits, function(f) c(
-  ann_mean = f$ann_mean, ann_vol = f$ann_vol, skew = f$skew, ex_kurt = f$excess_kurtosis,
-  max_weight = max(f$weights), holdings = sum(f$weights > 1e-4),
-  valid_starts = f$n_final_valid, best_start = f$best_start))), digits = 3)
+```sh
+Rscript tests/run_tests.R
+Rscript examples/quick_start.R
+```
+
+The [quick start](examples/quick_start.R) and [external solver check](examples/cross_check.R) use the same [seeded returns and moments](examples/skewed_fixture.R). The optimisers run separately. To repeat the solver comparison, run the following in a scratch copy with quadprog, NumPy and SciPy installed. This refreshes the comparison files, including run times.
+
+```sh
+Rscript examples/cross_check.R
+python examples/cross_check_scipy.py
 ```
 
 Output (R 4.6.1, Rsolnp 2.0.1):
@@ -236,7 +237,7 @@ GitHub's "Cite this repository" button uses [`CITATION.cff`](CITATION.cff). In B
 ```bibtex
 @software{karkantzelis_mvsk_2026,
   author  = {Karkantzelis, Antonios},
-  title   = {Does skewness and kurtosis help? {MVSK} vs mean-variance, out of sample},
+  title   = {Do skewness and kurtosis help? {MVSK} vs mean-variance, out of sample},
   year    = {2026},
   version = {0.2.0},
   url     = {https://github.com/tonykark1/mvsk-vs-mean-variance-oos}
